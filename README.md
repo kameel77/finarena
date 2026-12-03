@@ -196,14 +196,14 @@ W Coolify:
 
 ## 🧩 Szablon stron produktów (`/produkty/[slug]`)
 
-Strony produktów w katalogu `/produkty/*` korzystają z odizolowanego układu (`src/app/(products)/produkty/[slug]/layout.tsx`) i własnego zestawu zmiennych CSS (`--brand-*`), bez wpływu na globalne style `finarena.pl`.
+Strony produktów w katalogu `/produkty/*` korzystają z głównego `Header` i `Footer` `finarena.pl` oraz własnego paska kotwic pod nagłówkiem. Szablon obsługuje warianty `enterprise-suite` (`src/content/products/izzyday.ts`, ze zmiennymi CSS `--brand-*`) oraz `org-product` (`speakeys.ts`, `talentpilot.ts`).
 
 ### Jak dodać nowy produkt (1 plik konfiguracji):
 
-1. Utwórz plik `src/content/products/<slug>.ts` zgodny z typem `ProductConfig` (`src/content/products/types.ts`). Wzorzec produkcyjny: `src/content/products/groupos.ts`, wzorzec testowy (`noindex`): `src/content/products/sample-product.ts`.
+1. Utwórz plik `src/content/products/<slug>.ts` zgodny z typem `ProductConfig` lub `OrgProductConfig` (`src/content/products/types.ts`). Wzorce produkcyjne: `src/content/products/izzyday.ts` oraz `src/content/products/speakeys.ts`; wzorzec testowy (`noindex`): `src/content/products/sample-product.ts`.
 2. Zarejestruj obiekt w `PRODUCTS_BY_SLUG` w `src/content/products/index.ts`.
 3. Automatycznie generowane są:
-   - strona `/produkty/<slug>` z własnym nagłówkiem, stopką, makietami, formularzem i zmiennymi CSS `--brand-*`,
+   - strona `/produkty/<slug>` z makietami, formularzem wdrożeniowym i zmiennymi CSS,
    - obraz Open Graph 1200×630 (`/produkty/<slug>/opengraph-image`),
    - metadane SEO oraz dane strukturalne `SoftwareApplication` + `FAQPage`,
    - wpis w `sitemap.xml` (dla produktów z `noindex !== true`) oraz karta w katalogu `/produkty`.
@@ -211,6 +211,4 @@ Strony produktów w katalogu `/produkty/*` korzystają z odizolowanego układu (
 ### Konfiguracja powiadomień e-mail (Lead Receiver):
 
 Dla endpointu `/api/products/lead`:
-- Na **stagingu** ustawiono zmienną środowiskową `GROUPOS_LEAD_RECEIVER=hello@finarena.pl` (Coolify).
-- Przed wdrożeniem na **produkcję** należy w ustawieniach aplikacji produkcyjnej w Coolify dodać tę samą zmienną:
-  - `GROUPOS_LEAD_RECEIVER=hello@finarena.pl` (oraz zweryfikować dane dostępowe `GMAIL_USER` / `GMAIL_APP_PASSWORD`).
+- Na **stagingu** i **produkcji** w Coolify ustaw zmienną środowiskową `GROUPOS_LEAD_RECEIVER=hello@finarena.pl` (lub `GMAIL_RECEIVER=hello@finarena.pl`, co jest także domyślnym fallbackiem) oraz zweryfikuj dane dostępowe `GMAIL_USER` / `GMAIL_APP_PASSWORD`.

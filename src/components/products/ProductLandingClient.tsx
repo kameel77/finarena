@@ -277,6 +277,23 @@ export function ProductLandingClient({
             </a>
           </div>
         </div>
+        <nav
+          aria-label="Nawigacja sekcji produktu (mobile)"
+          className="lg:hidden border-t border-slate-800/80 px-4 py-2 flex items-center gap-3 overflow-x-auto text-[11.5px] text-slate-300 whitespace-nowrap"
+        >
+          {product.navAnchors.map((a) => (
+            <a
+              key={a.id}
+              href={`#${a.id}`}
+              onClick={() => {
+                if (a.id === 'bezpieczenstwo') handleSecurityAnchorClick('mobile_nav');
+              }}
+              className="hover:text-white transition-colors"
+            >
+              {a.label}
+            </a>
+          ))}
+        </nav>
       </div>
 
       {/* 7.1 HERO (Ciemne tło #0B0F17) */}
@@ -741,7 +758,7 @@ export function ProductLandingClient({
             </p>
           </div>
 
-          {/* 2 karty porównawcze: Chmura vs Dedykowany VPS */}
+          {/* 2 karty porównawcze: Dedykowany VPS w UE vs Własna infrastruktura */}
           <div className="grid lg:grid-cols-2 gap-6">
             {product.security.comparisonCards.map((card) => (
               <div

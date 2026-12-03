@@ -12,7 +12,7 @@ export const PRODUCTS_BY_SLUG: Record<string, AnyProductConfig> = {
 };
 
 export function getProductBySlug(slug: string): AnyProductConfig | null {
-  return PRODUCTS_BY_SLUG[slug] ?? null;
+  return Object.hasOwn(PRODUCTS_BY_SLUG, slug) ? PRODUCTS_BY_SLUG[slug] : null;
 }
 
 export function getAllProducts(options?: { includeNoindex?: boolean }): AnyProductConfig[] {

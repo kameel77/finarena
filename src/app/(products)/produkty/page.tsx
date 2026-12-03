@@ -13,7 +13,12 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: '/produkty' },
-  openGraph: { title: TITLE, description: DESC, url: '/produkty' },
+  openGraph: {
+    title: TITLE,
+    description: DESC,
+    url: '/produkty',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: TITLE }],
+  },
 };
 
 export default function ProductsHubPage() {

@@ -12,7 +12,7 @@ import {
 
 const ENTITIES_OPTIONS = ['1', '2–3', '4–10', '10+'] as const;
 const USERS_OPTIONS = ['do 10', '11–50', '51–200', '200+'] as const;
-const HOSTING_OPTIONS = ['Chmura', 'Dedykowany VPS', 'Własny serwer', 'Nie wiem'] as const;
+const HOSTING_OPTIONS = ['Dedykowany VPS', 'Własny serwer', 'Nie wiem'] as const;
 
 const BETA_INDUSTRIES = [
   'Elektryka',

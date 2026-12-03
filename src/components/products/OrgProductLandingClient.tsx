@@ -68,6 +68,16 @@ export function OrgProductLandingClient({ product }: { product: OrgProductConfig
             </a>
           </div>
         </div>
+        <nav
+          aria-label="Sekcje strony produktu (mobile)"
+          className="lg:hidden border-t border-hair px-5 py-2 flex items-center gap-4 overflow-x-auto text-[11.5px] text-ink-soft whitespace-nowrap"
+        >
+          {ANCHORS.map((a) => (
+            <a key={a.id} href={`#${a.id}`} className="hover:text-accent transition-colors">
+              {a.label}
+            </a>
+          ))}
+        </nav>
       </div>
 
       {/* 1. HERO PRODUKTOWE */}

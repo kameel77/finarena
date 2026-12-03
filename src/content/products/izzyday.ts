@@ -53,7 +53,7 @@ export const izzydayProduct: ProductConfig = {
   seo: {
     title: 'izzyDAY — Wdrożenie Enterprise dla firm i grup spółek | Finarena',
     description:
-      'CRM, projekty, dokumenty, umowy i asystent AI (MCP) w jednym systemie dla firm i grup wielu spółek. Wdrożenie Enterprise z integracją procesów, w chmurze w UE lub na własnym serwerze.',
+      'CRM, projekty, dokumenty, umowy i asystent AI (MCP) w jednym systemie dla firm i grup wielu spółek. Wdrożenie Enterprise z integracją procesów na dedykowanym VPS w UE lub na infrastrukturze organizacji.',
     canonicalPath: '/produkty/izzyday',
     ogTitle: 'Cała grupa firm. Jeden system. Wdrożenie dopasowane do organizacji.',
     ogSubtitle:
@@ -102,7 +102,7 @@ export const izzydayProduct: ProductConfig = {
     eyebrow: 'Diagnoza operacyjna',
     h2: 'Kilka spółek, kilka działów, a procesy żyją w osobnych narzędziach.',
     intro:
-      'Gdy zarząd prowadzi kilka podmiotów lub złożoną organizację, standardowe narzędzia SaaS wymuszają pracę na oddzielnych kontach albo mieszają dane wszystkich zespołów.',
+      'Gdy zarząd prowadzi kilka podmiotów lub złożoną organizację, standardowe narzędzia pudełkowe wymuszają pracę na oddzielnych kontach albo mieszają dane wszystkich zespołów.',
     cards: [
       {
         id: 'scattered-tools',
@@ -120,10 +120,10 @@ export const izzydayProduct: ProductConfig = {
       },
       {
         id: 'rigid-saas',
-        symptomTag: 'Sztywny SaaS poza kontrolą',
+        symptomTag: 'Sztywny model poza kontrolą',
         title: 'Pudełkowe narzędzia nie dopasowują się do procesów firmy i trzymają dane poza Twoim serwerem.',
         description:
-          'Organizacja dopasowuje swój proces do ograniczeń abonamentowego SaaS-a, nie ma kontroli nad serwerem ani nad tym, jak bezpiecznie podłączyć AI do firmowych danych.',
+          'Organizacja dopasowuje swój proces do ograniczeń abonamentowego systemu w chmurze, nie ma kontroli nad serwerem ani nad tym, jak bezpiecznie podłączyć AI do firmowych danych.',
       },
     ],
   },
@@ -339,7 +339,7 @@ export const izzydayProduct: ProductConfig = {
       'Jasna lokalizacja danych i pełna zgodność z wewnętrznymi wymogami IT, banków, inwestorów i audytorów.',
       'Kanał AI (MCP) działa wyłącznie przez OAuth 2.1 + PKCE na uprawnieniach użytkownika, nigdy nie udostępnia plików „Poufne” i może być wyłączony dla całej organizacji.',
       'Każdy dostęp, zmiana (także wykonana z czatu AI) oraz pobranie poufnego dokumentu trafia do pełnego dziennika audytu.',
-      'Mniejsze ryzyko uzależnienia od zewnętrznego dostawcy SaaS: system i kopie zapasowe działają pod Twoją kontrolą.',
+      'Mniejsze ryzyko uzależnienia od zewnętrznego dostawcy chmurowego: system i kopie zapasowe działają pod Twoją kontrolą.',
     ],
     featuresTitle: 'Sześć warstw zabezpieczeń w standardzie',
     features: [
@@ -513,9 +513,9 @@ export const izzydayProduct: ProductConfig = {
     h2: 'Najczęściej zadawane pytania o wdrożenie Enterprise',
     items: [
       {
-        question: 'Czym wdrożenie izzyDAY przez Finarena różni się od zwykłego konta SaaS?',
+        question: 'Czym wdrożenie Enterprise izzyDAY przez Finarena różni się od zwykłego konta w chmurze?',
         answer:
-          'W modelu Enterprise w Finarena nie zostajesz z pustą aplikacją: mapujemy strukturę spółek i działów, konfigurujemy uprawnienia i szablony, integrujemy izzyDAY z wewnętrznymi procesami firmy (przez API lub dedykowane konektory) i uruchamiamy całość na dedykowanym serwerze lub infrastrukturze klienta.',
+          'W modelu Enterprise w Finarena nie zostajesz z pustą aplikacją: mapujemy strukturę spółek i działów, konfigurujemy uprawnienia i szablony, integrujemy izzyDAY z wewnętrznymi procesami firmy (przez API lub dedykowane konektory) i uruchamiamy całość na dedykowanym serwerze VPS w UE lub infrastrukturze klienta.',
       },
       {
         question: 'Jak bezpiecznie działa asystent AI (ChatGPT / Claude / Copilot) przez MCP?',

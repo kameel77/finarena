@@ -119,7 +119,9 @@ export default function ProductPage({
     operatingSystem:
       product.slug === 'speakeys'
         ? 'macOS 14+ (Apple Silicon, Intel)'
-        : 'Web, Cloud (EU), Dedicated VPS (Docker / Linux)',
+        : product.slug === 'talentpilot'
+          ? 'Web (SaaS)'
+          : 'Web, Dedicated VPS (EU), On-premise (Docker)',
     inLanguage: 'pl-PL',
     url: canonicalUrl,
     description: product.seo.description,

@@ -35,12 +35,14 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="space-y-3 pt-2">
-          <h2 className="text-xl font-semibold">2. Lokalizacja danych (EOG)</h2>
+          <h2 className="text-xl font-semibold">2. Lokalizacja danych z formularzy finarena.pl (EOG)</h2>
           <p className="text-sm text-ink-soft leading-relaxed">
-            Dane przetwarzane w ramach usług i produktów własnych Finarena Sp. z o.o. są
-            utrzymywane na serwerach zlokalizowanych na terenie Europejskiego Obszaru Gospodarczego
-            (Unii Europejskiej). Przy wdrożeniach produkcyjnych w organizacjach zawieramy z
-            klientem umowę powierzenia przetwarzania danych osobowych zgodnie z art. 28 RODO.
+            Dane przekazywane za pośrednictwem formularzy kontaktowych i produktowych w domenie{' '}
+            <strong>finarena.pl</strong> przetwarzamy w ramach infrastruktury pocztowej i serwerowej
+            zgodnie z przepisami RODO. Szczegółowe zasady lokalizacji i przetwarzania danych dla
+            poszczególnych produktów (w tym wybór regionu UE lub własnego dostawcy AI oraz umowy
+            powierzenia z art. 28 RODO przy wdrożeniach Enterprise) określamy w dokumentacji
+            każdego produktu oraz w umowie wdrożeniowej z klientem.
           </p>
         </div>
 

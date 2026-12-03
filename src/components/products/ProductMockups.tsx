@@ -1629,39 +1629,39 @@ export function MockupM4ContractsAndRisks() {
 }
 
 /* =========================================================================
- * M6 — Hosting: SaaS vs Dedykowany VPS (Wektorowy diagram SVG)
+ * M6 — Architektura Enterprise: Dedykowany VPS w UE vs On-premise (Wektorowy diagram SVG)
  * ========================================================================= */
 export function MockupM6SecurityDiagram() {
   return (
     <div
       role="img"
-      aria-label="Diagram M6: Porównanie modelu współdzielonego w UE (SaaS) oraz dedykowanego serwera klienta w UE (VPS). Przepływy danych nie wychodzą poza granicę UE."
+      aria-label="Diagram M6: Porównanie dedykowanego serwera VPS w UE oraz instalacji na własnej infrastrukturze organizacji (On-premise)."
       className="rounded-2xl border border-slate-700/80 bg-[#0D1320] p-4 sm:p-6 shadow-2xl space-y-4 select-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
         <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
-          <span>Granica przetwarzania: Unia Europejska (EOG) — dane nie opuszczają UE</span>
+          <span>Architektura Enterprise: dedykowana instancja bez współdzielenia z innymi firmami</span>
         </div>
         <span className="font-mono text-[11px] text-indigo-300">
-          Ten sam kod aplikacji · Dwa modele izolacji
+          Ten sam kod aplikacji · Pełna izolacja danych
         </span>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-5">
-        {/* Lewa strona: Model współdzielony w UE (SaaS) */}
+        {/* Lewa strona: Dedykowany VPS w UE */}
         <div className="rounded-xl border border-slate-800 bg-[#12192A] p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2 mb-2">
               <span className="font-mono text-[11px] uppercase tracking-wider text-slate-300">
-                Model 01 · Chmura (SaaS w UE)
+                Model 01 · Dedykowany VPS w UE
               </span>
               <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-200">
-                Izolacja w aplikacji i bazie
+                Zarządzany przez Finarena
               </span>
             </div>
             <h4 className="text-sm sm:text-base font-semibold text-white mb-2">
-              Współdzielona infrastruktura w UE z separacją danych organizacji
+              Osobny serwer i osobna baza w wybranej lokalizacji UE wyłącznie dla Twojej organizacji
             </h4>
           </div>
 
@@ -1682,56 +1682,56 @@ export function MockupM6SecurityDiagram() {
               strokeDasharray="5 3"
             />
             <text x="28" y="36" fill="#93C5FD" fontSize="10.5" fontFamily="monospace">
-              GRANICA UNII EUROPEJSKIEJ (EOG) · SZYFROWANE POŁĄCZENIA TLS
+              GRANICA UE (EOG) · DEDYKOWANY VPS KLIENTA
             </text>
 
             <rect x="28" y="52" width="114" height="52" rx="6" fill="#1E293B" stroke="#4F6BFF" />
             <text x="40" y="74" fill="#F8FAFC" fontSize="11" fontWeight="bold">
-              Twoja Grupa
+              Spółka A
             </text>
             <text x="40" y="91" fill="#93C5FD" fontSize="10" fontFamily="monospace">
-              Oddzielny tenant
+              RLS + Role
             </text>
 
             <rect x="153" y="52" width="114" height="52" rx="6" fill="#1E293B" stroke="#475569" />
             <text x="165" y="74" fill="#CBD5E1" fontSize="11">
-              Organizacja B
+              Spółka B
             </text>
             <text x="165" y="91" fill="#94A3B8" fontSize="10" fontFamily="monospace">
-              Oddzielny tenant
+              RLS + Role
             </text>
 
             <rect x="278" y="52" width="114" height="52" rx="6" fill="#1E293B" stroke="#475569" />
             <text x="290" y="74" fill="#CBD5E1" fontSize="11">
-              Organizacja C
+              Spółka C
             </text>
             <text x="290" y="91" fill="#94A3B8" fontSize="10" fontFamily="monospace">
-              Oddzielny tenant
+              RLS + Role
             </text>
 
             <rect x="28" y="122" width="364" height="56" rx="6" fill="#0F172A" stroke="#334155" />
             <text x="42" y="145" fill="#E2E8F0" fontSize="11" fontWeight="bold">
-              Baza danych i pliki w UE + Codzienny backup z testem odtworzenia
+              Osobna baza i pliki w UE + Codzienny backup S3 z testem odtworzenia
             </text>
             <text x="42" y="164" fill="#94A3B8" fontSize="10" fontFamily="monospace">
-              Przepływy danych nie wychodzą poza granicę EOG
+              Zero współdzielenia z innymi firmami · API v1 + MCP
             </text>
           </svg>
         </div>
 
-        {/* Prawa strona: Dedykowany serwer klienta w UE (VPS) */}
+        {/* Prawa strona: Własna infrastruktura klienta (On-premise) */}
         <div className="rounded-xl border border-indigo-500/60 bg-[#131C31] p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2 mb-2">
               <span className="font-mono text-[11px] uppercase tracking-wider text-indigo-300">
-                Model 02 · Dedykowany VPS w UE
+                Model 02 · Własna infrastruktura (On-premise)
               </span>
               <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-100 border border-indigo-400/40 font-semibold">
-                Fizyczna separacja serwera i bazy
+                Pełna kontrola działu IT
               </span>
             </div>
             <h4 className="text-sm sm:text-base font-semibold text-white mb-2">
-              Osobny serwer i osobna baza wyłącznie dla Twojej grupy w wybranej lokalizacji UE
+              Instalacja na serwerach organizacji (Docker Compose + Caddy) z integracją procesów
             </h4>
           </div>
 

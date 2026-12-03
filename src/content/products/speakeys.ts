@@ -4,17 +4,24 @@ export const speakeysProduct: OrgProductConfig = {
   layoutKind: 'org-product',
   slug: 'speakeys',
   name: 'Speakeys',
-  tagline: 'Dyktowanie, edycja tekstu głosem z AI i Akcje dnia na macOS — z danymi w UE',
+  tagline: 'Dyktowanie, edycja tekstu głosem z AI i Akcje dnia na macOS (Mistral w UE lub własny klucz API)',
   shortDescription:
-    'Natywna aplikacja macOS dla zespołów sprzedaży, zarządu, prawników i konsultantów. Zamienia mowę w gotowy tekst dokładnie tam, gdzie stoi kursor, z przetwarzaniem w UE i lokalnym maskowaniem danych wrażliwych.',
+    'Natywna aplikacja macOS dla zespołów sprzedaży, zarządu, prawników i konsultantów. Zamienia mowę w gotowy tekst w miejscu kursora — w Speakeys Cloud (Mistral w UE) albo na własnym kluczu API (Mistral w UE lub Groq), z lokalnym maskowaniem danych przed edycją AI.',
   category: 'ProductivityApplication',
   externalUrl: 'https://speakeys.app/pl/',
   noindex: false,
   contactRecipientEmail: 'hello@finarena.pl',
-  deploymentBadges: ['macOS (Apple Silicon & Intel)', 'Przetwarzanie w UE (Mistral)', 'Maskowanie RODO na Macu', 'Pakiety firmowe / BYOK'],
+  deploymentBadges: [
+    'macOS (Apple Silicon & Intel)',
+    'Mistral w UE (Cloud / BYOK)',
+    'Maskowanie przed edycją AI',
+    'Monthly (Cloud) / Lifetime (BYOK)',
+  ],
   audienceSummary: 'Zespoły pracujące na Macach: sprzedaż, zarząd, prawnicy, konsultanci i obsługa klienta',
-  deploymentSummary: 'Speakeys Cloud (Mistral EU), własny klucz firmowy (BYOK) lub pakiet wdrożeniowy dla firmy z firmowym słownikiem',
-  securitySummary: 'Przetwarzanie mowy i edycji AI w UE (api.eu.mistral.ai) bez zapisu treści; lokalne maskowanie PESEL/NIP/kont/maili przed AI',
+  deploymentSummary:
+    'N indywidualnych kluczy zamawianych przez Finarenę (Monthly ze Speakeys Cloud w UE lub Lifetime z własnym kluczem Mistral EU / Groq) + słownik firmowy',
+  securitySummary:
+    'Speakeys Cloud i BYOK Mistral w UE (api.eu.mistral.ai), BYOK Groq poza UE; maskowanie danych działa lokalnie przed edycją AI (nie dotyczy nagrania i nazwisk)',
   theme: {
     bgDark: '#101418',
     bgDarkElevated: '#171D23',
@@ -45,30 +52,30 @@ export const speakeysProduct: OrgProductConfig = {
     radiusButton: '3px',
   },
   seo: {
-    title: 'Speakeys — Wdrożenie głosowego dyktowania i edycji AI w organizacji | Finarena',
+    title: 'Speakeys — Wdrożenie dyktowania i edycji AI na macOS w organizacji | Finarena',
     description:
-      'Natywna aplikacja macOS do dyktowania, edycji tekstu z AI i obsługi kalendarza głosem dla zespołów B2B. Przetwarzanie w UE (Mistral), lokalne maskowanie danych wrażliwych i firmowy słownik.',
+      'Natywna aplikacja macOS do dyktowania, edycji tekstu z AI i obsługi kalendarza głosem dla zespołów B2B. Speakeys Cloud w UE (Mistral) lub własny klucz API (Mistral UE / Groq), lokalne maskowanie danych przed edycją AI oraz firmowy słownik.',
     canonicalPath: '/produkty/speakeys',
     ogTitle: 'Speakeys dla zespołów na Macu. Gotowy tekst tam, gdzie stoi kursor.',
     ogSubtitle:
-      'Dyktowanie (prawy ⌘), edycja AI i Akcje dnia (lewy ⌥) w każdej aplikacji. Przetwarzanie w UE, lokalne maskowanie RODO i wdrożenie firmowe.',
+      'Dyktowanie (prawy ⌘), edycja AI i Akcje dnia (lewy ⌥). Speakeys Cloud w UE (Mistral) lub BYOK (Mistral UE / Groq) oraz maskowanie danych przed edycją AI.',
     ogHighlights: [
-      { label: 'Rozpoznawanie mowy', value: 'UE', note: 'Mistral Voxtral Small 3' },
-      { label: 'Maskowanie danych', value: 'Lokalnie', note: 'PESEL, NIP, e-mail, konta' },
-      { label: 'Obsługa aplikacji', value: '100%', note: 'W miejscu kursora na Macu' },
-      { label: 'Tryb firmowy', value: 'Cloud / BYOK', note: 'Własny słownik i licencje B2B' },
+      { label: 'Speakeys Cloud', value: 'Mistral UE', note: 'Voxtral Small 3 + edycja AI' },
+      { label: 'Maskowanie AI', value: 'Lokalnie', note: 'Przed edycją AI (bez audio i nazwisk)' },
+      { label: 'Licencje', value: 'Do 3 Maców', note: 'Monthly (Cloud) lub Lifetime (BYOK)' },
+      { label: 'Wdrożenie', value: 'BYOK / Cloud', note: 'N kluczy + słownik firmowy' },
     ],
   },
   hero: {
     eyebrow: 'Produkt własny Finarena · AI i produktywność',
-    h1: 'Dyktowanie i edycja tekstu głosem w każdej aplikacji na Macu — bezpieczne dla firmy.',
-    lead: 'Speakeys mieszka w pasku menu macOS. Pracownicy dyktują maile, notatki ze spotkań i odpowiedzi w CRM dokładnie tam, gdzie stoi kursor, bez przełączania okien i bez wysyłania wrażliwych danych bez kontroli.',
+    h1: 'Dyktowanie i edycja tekstu głosem w każdej aplikacji na Macu — gotowe do wdrożenia w zespole.',
+    lead: 'Speakeys mieszka w pasku menu macOS. Pracownicy dyktują maile, notatki ze spotkań i odpowiedzi w CRM dokładnie tam, gdzie stoi kursor, w trybie Speakeys Cloud (Mistral w UE) albo z własnym kluczem API (Mistral w UE lub Groq).',
     primaryCtaLabel: 'Zapytaj o wdrożenie w firmie',
     externalCtaLabel: 'Zobacz stronę speakeys.app',
     trustFacts: [
-      'Przetwarzanie mowy i AI w UE (Mistral)',
-      'Lokalne maskowanie PESEL, NIP, kont i e-maili',
-      'Działa w każdym polu tekstowym na macOS',
+      'Speakeys Cloud i własny klucz Mistral w UE (klucz Groq przetwarza dane poza UE)',
+      'Lokalne maskowanie PESEL, NIP, kont i e-maili przed edycją AI (nie dotyczy nagrania i nazwisk)',
+      '1 klucz działa na maksymalnie 3 Macach (Monthly z Cloud / Lifetime z własnym kluczem)',
     ],
   },
   scenarios: {
@@ -94,16 +101,16 @@ export const speakeysProduct: OrgProductConfig = {
       {
         id: 'legal-consulting',
         roleTag: 'Prawnicy, doradcy i operacje',
-        title: 'Praca z tekstem i nazwami własnymi bez obaw o poufne identyfikatory',
+        title: 'Mniejsza ekspozycja danych wrażliwych przy edycji tekstu przez AI',
         description:
-          'Przed edycją AI dane wrażliwe (PESEL, NIP, REGON, numery kont i kart, telefony, e-maile) są maskowane lokalnie na Macu i przywracane dopiero w gotowej odpowiedzi.',
+          'Przed edycją AI (lewy ⌥) e-maile, telefony, PESEL, NIP, REGON, numery kont, numery kart oraz adresy są maskowane lokalnie na Macu i przywracane w wyniku. Uwaga: maskowanie dotyczy tekstu w edycji AI — nie obejmuje nagrania wysyłanego do transkrypcji ani imion i nazwisk.',
       },
       {
         id: 'it-dpo',
         roleTag: 'IT i Compliance / RODO',
-        title: 'Alternatywa dla niekontrolowanego wklejania firmowych maili do publicznych czatów',
+        title: 'Alternatywa dla wklejania firmowej korespondencji do publicznych czatów',
         description:
-          'Organizacja może pracować na Speakeys Cloud w UE (bez zapisywania nagrań i tekstów) albo podpiąć własne firmowe konto API Mistral EU lub Groq (BYOK).',
+          'Zespół może pracować na Speakeys Cloud w UE (Mistral, bez zapisywania nagrań i treści) albo podpiąć własne firmowe konto API: Mistral w UE lub Groq (poza UE).',
       },
     ],
   },
@@ -159,71 +166,71 @@ export const speakeysProduct: OrgProductConfig = {
   },
   deployments: {
     eyebrow: 'Wdrożenie w organizacji',
-    h2: 'Trzy sposoby uruchomienia Speakeys w Twojej firmie',
+    h2: 'Jak uruchamiamy Speakeys dla zespołu w Twojej firmie',
     intro:
-      'Dopasowujemy model wdrożenia do wielkości zespołu na Macach oraz wewnętrznych wymogów działu IT i bezpieczeństwa.',
+      'Każdy indywidualny klucz działa na maksymalnie 3 Macach. Przy wdrożeniu w firmie Finarena pomaga dobrać odpowiednią liczbę kluczy (Monthly z Cloud albo Lifetime z własnym kluczem API), przygotować słownik i przeprowadzić onboarding.',
     options: [
       {
         id: 'cloud-eu',
-        badge: 'Model 01 · Chmura w UE',
-        name: 'Speakeys Cloud (EU)',
-        forWhom: 'Zespoły chcące wystartować od razu bez własnych kluczy API',
+        badge: 'Wariant 01 · Licencje Monthly (Cloud w UE)',
+        name: 'Klucze Monthly ze Speakeys Cloud (Mistral UE)',
+        forWhom: 'Zespoły chcące wystartować bez zakładania i utrzymywania własnych kluczy API',
         highlights: [
-          'Transkrypcja i edycja AI działają w UE (Mistral, api.eu.mistral.ai)',
-          'Brak przechowywania nagrań audio i treści tekstowych na serwerze',
-          'Rozliczenie B2B na pule stanowisk w firmie',
+          'Transkrypcja (Voxtral Small 3) i edycja AI działają w UE (Mistral, api.eu.mistral.ai)',
+          'Brak przechowywania nagrań audio i treści tekstowych na serwerze Speakeys',
+          'N indywidualnych kluczy Monthly zamawianych przez Finarenę (1 klucz na maks. 3 Maki)',
         ],
-        ctaLabel: 'Wybierz Speakeys Cloud',
-        formOptionValue: 'Speakeys Cloud (UE) dla zespołu',
+        ctaLabel: 'Wybierz Monthly (Cloud UE)',
+        formOptionValue: 'Klucze Monthly ze Speakeys Cloud (Mistral UE)',
       },
       {
         id: 'b2b-rollout',
-        name: 'Pakiet wdrożeniowy dla organizacji',
-        badge: 'Rekomendowane dla firm 10+',
-        forWhom: 'Działy sprzedaży, kancelarie, zespoły doradcze i zarządy na macOS',
+        name: 'Wdrożenie zespołowe z konfiguracją i słownikiem',
+        badge: 'Rekomendowane dla zespołów',
+        forWhom: 'Działy sprzedaży, kancelarie, zespoły doradcze i zarządy pracujące na macOS',
         highlights: [
-          'Zestaw licencji firmowych na fakturę (1 licencja do 3 Maców)',
-          'Przygotowanie i wdrożenie wspólnego słownika firmowego (nazwy, klienci, żargon)',
-          'Dystrybucja paczki na firmowe Maki oraz krótki warsztat nawyków zespołu',
+          'N kluczy indywidualnych zamawianych przez Finarenę (Monthly z Cloud albo Lifetime pod BYOK)',
+          'Przygotowanie wspólnego słownika firmowego (nazwy produktów, klienci, żargon) w dictionary.txt',
+          'Uruchomienie na stanowiskach macOS oraz krótki warsztat nawyków pracy głosowej',
         ],
-        ctaLabel: 'Zamów wdrożenie zespołowe',
-        formOptionValue: 'Pakiet wdrożeniowy + słownik firmowy',
+        ctaLabel: 'Zamów wdrożenie dla zespołu',
+        formOptionValue: 'Wdrożenie zespołowe + słownik firmowy',
         featured: true,
       },
       {
         id: 'byok',
-        badge: 'Model 02 · Własny klucz API (BYOK)',
-        name: 'Własne konto API organizacji',
-        forWhom: 'Organizacje z własną umową lub polityką bezpośrednich połączeń do dostawcy AI',
+        badge: 'Wariant 02 · Licencje Lifetime + BYOK',
+        name: 'Własny klucz API organizacji (Mistral UE lub Groq)',
+        forWhom: 'Organizacje preferujące licencje bez subskrypcji i własną umowę z dostawcą AI',
         highlights: [
-          'Ruch trafia z Maca bezpośrednio do wybranego dostawcy (Mistral EU lub Groq)',
-          'Zero pośrednictwa serwerów chmurowych w transkrypcji i edycji',
-          'Pełna kontrola limitów i rozliczeń bezpośrednio u dostawcy AI',
+          'Licencja Lifetime nie zawiera Speakeys Cloud — działa wyłącznie z własnym kluczem API (BYOK)',
+          'Ruch trafia z Maca bezpośrednio do API dostawcy, bez pośrednictwa serwerów Speakeys',
+          'Klucz Mistral przetwarza dane w UE (api.eu.mistral.ai); klucz Groq przetwarza dane poza UE',
         ],
-        ctaLabel: 'Skonsultuj wariant BYOK',
-        formOptionValue: 'Własny klucz firmowy (BYOK)',
+        ctaLabel: 'Skonsultuj wariant Lifetime + BYOK',
+        formOptionValue: 'Klucze Lifetime + własny klucz API (BYOK)',
       },
     ],
     pricingNote:
-      'Dla organizacji przygotowujemy pule licencji B2B, konfigurację słownika firmowego oraz wdrożenie dopasowane do liczby stanowisk macOS.',
+      'Każdy klucz indywidualny (Monthly z dostępem do Speakeys Cloud lub Lifetime pod własny klucz API) obsługuje do 3 Maców. Finarena przygotowuje zamówienie kluczy, słownik firmowy i wdrożenie zespołu.',
   },
   security: {
     eyebrow: 'Prywatność i bezpieczeństwo (RODO / IT)',
-    h2: 'Architektura zaprojektowana pod firmy, które dbają o poufność korespondencji',
+    h2: 'Jasne zasady przetwarzania danych w Speakeys Cloud i trybie BYOK',
     intro:
-      'Głos i treść maili to dane wrażliwe. Dlatego oddzieliliśmy przetwarzanie w UE od lokalnej warstwy ochrony na urządzeniu pracownika.',
+      'Organizacja decyduje, czy korzysta ze Speakeys Cloud (Mistral w UE), czy z własnego klucza API (Mistral w UE albo Groq poza UE) — i dokładnie wie, co chroni lokalne maskowanie.',
     points: [
       {
         id: 'eu-mistral',
-        title: 'Przetwarzanie w UE (Mistral)',
+        title: 'Speakeys Cloud: wyłącznie Mistral w UE (api.eu.mistral.ai)',
         description:
-          'W Speakeys Cloud zarówno rozpoznawanie mowy (Voxtral Small 3), jak i edycja AI działają przez endpoint w UE (api.eu.mistral.ai). Serwer nie zapisuje nagrań ani tekstu.',
+          'W trybie Speakeys Cloud (trial i Monthly) zarówno rozpoznawanie mowy (Voxtral Small 3), jak i edycja AI działają w UE. Serwer nie zapisuje nagrań ani tekstu (loguje jedynie metadane użycia).',
       },
       {
         id: 'local-masking',
-        title: 'Lokalne maskowanie danych wrażliwych',
+        title: 'Lokalne maskowanie danych przed edycją AI',
         description:
-          'Przed wysłaniem tekstu do edycji AI e-maile, telefony, numery PESEL, NIP, REGON, numery kont bankowych i kart oraz adresy są zamieniane lokalnie na tokeny i przywracane w wyniku.',
+          'Przed wysłaniem zaznaczonego tekstu do edycji AI (lewy ⌥) e-maile, telefony, PESEL, NIP, REGON, numery kont/kart i adresy są zamieniane lokalnie na tokeny i przywracane w wyniku. Nie dotyczy nagrania wysyłanego do transkrypcji ani imion i nazwisk.',
       },
       {
         id: 'local-calendar',
@@ -232,14 +239,14 @@ export const speakeysProduct: OrgProductConfig = {
           'Przy pytaniach o kalendarz („Co mam dziś?”) zestawienie dnia i dopasowanie wpisów powstaje wyłącznie lokalnie na Macu — tytuły wydarzeń nie trafiają do modelu AI.',
       },
       {
-        id: 'no-lockin',
-        title: 'Brak uzależnienia (BYOK + Keychain)',
+        id: 'byok-disclosure',
+        title: 'BYOK: Mistral (UE) albo Groq (poza UE)',
         description:
-          'Klucze API i tokeny przechowywane są w systemowym Keychainie macOS, a firma w każdej chwili może przełączyć zespół na własny klucz Mistral EU lub Groq.',
+          'Klucze API są zapisywane w systemowym Keychainie macOS, a ruch idzie z Maca wprost do API dostawcy (bez serwerów Speakeys). Własny klucz Mistral przetwarza dane w UE, natomiast wybór Groq oznacza przetwarzanie danych poza UE.',
       },
     ],
     rodoNote:
-      'Speakeys działa wyłącznie po stronie klienta macOS oraz (w trybie Cloud) przez europejskie API Mistral — bez budowania bazy nagrań pracowników i bez trenowania modeli na danych klientów.',
+      'Przetwarzanie w UE dotyczy Speakeys Cloud (api.eu.mistral.ai) oraz własnego klucza Mistral EU. Wybór własnego klucza Groq (BYOK) przekazuje dane do dostawcy poza UE. Lokalne maskowanie chroni identyfikatory wyłącznie przy edycji AI (nie dotyczy audio do transkrypcji ani imion i nazwisk).',
   },
   rollout: {
     eyebrow: 'Uruchomienie w firmie',
@@ -249,9 +256,9 @@ export const speakeysProduct: OrgProductConfig = {
     steps: [
       {
         step: 'Krok 01',
-        title: 'Dobór modelu i zakresu zespołu',
+        title: 'Dobór wariantu kluczy i dostawcy AI',
         description:
-          'Określamy liczbę stanowisk macOS i wybieramy tryb pracy: Speakeys Cloud w UE albo własne konto API organizacji (BYOK).',
+          'Ustalamy liczbę stanowisk (1 klucz na maks. 3 Maki) oraz model: klucze Monthly ze Speakeys Cloud (Mistral UE) czy klucze Lifetime z własnym kluczem Mistral UE / Groq.',
       },
       {
         step: 'Krok 02',
@@ -261,9 +268,9 @@ export const speakeysProduct: OrgProductConfig = {
       },
       {
         step: 'Krok 03',
-        title: 'Instalacja i konfiguracja uprawnień',
+        title: 'Przekazanie kluczy i konfiguracja na Macach',
         description:
-          'Wydajemy pulę licencji firmowych i instrukcję uruchomienia aplikacji na firmowych Macach (mikrofon, Dostępność, Kalendarz).',
+          'Przekazujemy N indywidualnych kluczy zamówionych przez Finarenę i przeprowadzamy konfigurację uprawnień systemowych na Macach (mikrofon, Dostępność, Kalendarz).',
       },
       {
         step: 'Krok 04',
@@ -277,12 +284,12 @@ export const speakeysProduct: OrgProductConfig = {
     eyebrow: 'Wdrożenie w organizacji',
     h2: 'Zapytaj o wdrożenie Speakeys dla zespołu',
     intro:
-      'Podaj wielkość zespołu i preferowany model przetwarzania — wrócimy z propozycją pilotażu lub pakietu B2B.',
+      'Podaj wielkość zespołu i preferowany wariant kluczy oraz dostawcy AI — wrócimy z propozycją startu.',
     deploymentFieldLabel: 'Preferowany model wdrożenia w firmie',
     deploymentOptions: [
-      'Speakeys Cloud (UE) dla zespołu',
-      'Pakiet wdrożeniowy + słownik firmowy',
-      'Własny klucz firmowy (BYOK)',
+      'Klucze Monthly ze Speakeys Cloud (Mistral UE)',
+      'Wdrożenie zespołowe + słownik firmowy',
+      'Klucze Lifetime + własny klucz API (BYOK)',
       'Nie wiem — pomóżcie dobrać',
     ],
     submitLabel: 'Wyślij zapytanie o Speakeys dla firmy',
@@ -300,33 +307,33 @@ export const speakeysProduct: OrgProductConfig = {
           'Speakeys jest natywną aplikacją dla macOS 14+ (Universal Binary dla Apple Silicon oraz Intel). Obecnie nie ma wersji na Windows ani Linux.',
       },
       {
-        question: 'Czy nagrania głosu lub treść maili są gdzieś zapisywane?',
+        question: 'Jakie są modele licencji dla zespołu?',
         answer:
-          'Nie. Serwer Speakeys Cloud przekazuje audio i tekst do europejskiego API Mistral i nie przechowuje ich treści (loguje wyłącznie metadane użycia i limity).',
+          'Dostępne są indywidualne klucze w dwóch wariantach: Monthly (zawiera Speakeys Cloud w UE) oraz Lifetime (działa wyłącznie z własnym kluczem API Mistral lub Groq, bez Speakeys Cloud). Jeden klucz działa na maksymalnie 3 Macach. Przy wdrożeniu w firmie Finarena pomaga zamówić odpowiednią liczbę kluczy i przygotować konfigurację zespołu.',
       },
       {
-        question: 'Czy musimy udostępniać pracownikom indywidualne klucze API?',
+        question: 'Czy wszystkie dane zawsze zostają w UE?',
         answer:
-          'Nie. W modelu Speakeys Cloud (UE) pracownicy nie muszą konfigurować żadnego klucza API — wystarczy aktywacja licencji firmowej. Własny klucz (BYOK) jest opcją dla firm, które wolą własną umowę z dostawcą AI.',
+          'W Speakeys Cloud oraz przy użyciu własnego klucza Mistral przetwarzanie odbywa się w UE (api.eu.mistral.ai) i serwer Speakeys nie zapisuje nagrań ani tekstu. Jeśli natomiast użytkownik wybierze własny klucz Groq (BYOK), dane są przetwarzane przez Groq poza UE.',
       },
       {
-        question: 'Jak działają dane wrażliwe podczas edycji tekstu przez AI?',
+        question: 'Co dokładnie obejmuje lokalne maskowanie danych wrażliwych?',
         answer:
-          'Lokalny mechanizm na Macu przed wysłaniem tekstu do edycji AI zamienia m.in. adresy e-mail, numery telefonów, PESEL, NIP, REGON, numery kont/kart i adresy na neutralne tokeny, a po otrzymaniu wyniku przywraca oryginalne wartości lokalnie.',
+          'Maskowanie zamienia e-maile, telefony, PESEL, NIP, REGON, numery kont/kart oraz adresy na tokeny lokalnie na Macu przed wysłaniem tekstu do edycji AI (lewy ⌥). Nie dotyczy nagrania głosu wysyłanego do transkrypcji ani imion i nazwisk.',
       },
     ],
   },
   finalCta: {
-    h2: 'Przyspiesz codzienną komunikację zespołu na Macu bez kompromisu w RODO.',
+    h2: 'Przyspiesz codzienną komunikację zespołu na Macu z pełną jasnością co do danych.',
     subtitle:
-      'Porozmawiajmy o pilotażu Speakeys dla wybranego zespołu w Twojej organizacji oraz konfiguracji słownika firmowego.',
+      'Porozmawiajmy o doborze kluczy (Monthly z Cloud UE albo Lifetime + BYOK) oraz konfiguracji słownika firmowego dla Twojego zespołu.',
     ctaLabel: 'Zapytaj o wdrożenie w firmie',
   },
   featureList: [
     'Natywna aplikacja macOS 14+ (Swift, Apple Silicon i Intel) w pasku menu, działająca w miejscu kursora w każdej aplikacji',
     'Dyktowanie prawym ⌘ oraz edycja zaznaczenia i generowanie tekstu poleceniem głosowym pod lewym ⌥',
     'Akcje dnia i pamięć dnia: głosowe operacje w Kalendarzu i Przypomnieniach z kartą potwierdzenia i lokalnym składaniem planu dnia',
-    'Speakeys Cloud w UE (Mistral Voxtral Small 3 + mistral-small-latest) bez przechowywania audio i treści oraz opcja BYOK (Mistral EU / Groq)',
-    'Lokalne maskowanie danych wrażliwych (PESEL, NIP, REGON, e-mail, telefon, konta i karty, adresy) oraz firmowy słownik dictionary.txt z odmianą',
+    'Speakeys Cloud w UE (Mistral Voxtral Small 3 + mistral-small-latest) bez zapisu audio i treści albo własny klucz API (Mistral w UE lub Groq poza UE)',
+    'Lokalne maskowanie danych wrażliwych przed edycją AI (nie dotyczy nagrania ani imion i nazwisk) oraz firmowy słownik dictionary.txt z odmianą',
   ],
 };
