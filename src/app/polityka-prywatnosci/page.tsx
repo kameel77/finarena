@@ -35,14 +35,15 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="space-y-3 pt-2">
-          <h2 className="text-xl font-semibold">2. Lokalizacja danych z formularzy finarena.pl (EOG)</h2>
+          <h2 className="text-xl font-semibold">2. Przetwarzanie i lokalizacja danych z formularzy finarena.pl</h2>
           <p className="text-sm text-ink-soft leading-relaxed">
             Dane przekazywane za pośrednictwem formularzy kontaktowych i produktowych w domenie{' '}
-            <strong>finarena.pl</strong> przetwarzamy w ramach infrastruktury pocztowej i serwerowej
-            zgodnie z przepisami RODO. Szczegółowe zasady lokalizacji i przetwarzania danych dla
-            poszczególnych produktów (w tym wybór regionu UE lub własnego dostawcy AI oraz umowy
-            powierzenia z art. 28 RODO przy wdrożeniach Enterprise) określamy w dokumentacji
-            każdego produktu oraz w umowie wdrożeniowej z klientem.
+            <strong>finarena.pl</strong> są przesyłane pocztą elektroniczną (SMTP Gmail / Google)
+            na adres <strong>hello@finarena.pl</strong> i przetwarzane zgodnie z przepisami RODO.
+            Szczegółowe zasady lokalizacji i przetwarzania danych dla poszczególnych produktów (w
+            tym wybór regionu UE lub własnego dostawcy AI oraz umowy powierzenia z art. 28 RODO
+            przy wdrożeniach Enterprise) określamy w dokumentacji każdego produktu oraz w umowie
+            wdrożeniowej z klientem.
           </p>
         </div>
 

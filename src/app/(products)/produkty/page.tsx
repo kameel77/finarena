@@ -7,7 +7,7 @@ import { getAllProducts } from '@/content/products';
 
 const TITLE = 'Produkty własne Finarena — gotowe do wdrożenia w organizacji';
 const DESC =
-  'Autorskie aplikacje i systemy Finarena Sp. z o.o. (izzyDAY, Speakeys, TalentPilot), które wdrażamy w organizacjach: w chmurze UE, na własnym serwerze lub z integracją procesów.';
+  'Autorskie aplikacje i systemy Finarena Sp. z o.o. wdrażane w organizacjach: izzyDAY (Enterprise na dedykowanym VPS w UE lub własnym serwerze), Speakeys (macOS, Cloud UE lub BYOK) i TalentPilot (SaaS HR tech).';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -148,7 +148,7 @@ export default function ProductsHubPage() {
                     {p.deploymentSummary || 'Wdrożenie dopasowane do organizacji'}
                   </td>
                   <td className="py-4 px-5 text-ink-mute leading-relaxed">
-                    {p.securitySummary || 'Przetwarzanie w UE (EOG), RODO'}
+                    {p.securitySummary || 'Szczegóły w karcie produktu'}
                   </td>
                 </tr>
               ))}

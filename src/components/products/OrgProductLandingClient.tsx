@@ -125,7 +125,7 @@ export function OrgProductLandingClient({ product }: { product: OrgProductConfig
       </section>
 
       {/* 2. ZASTOSOWANIE W ORGANIZACJI */}
-      <section id="zastosowanie" className="py-16 md:py-24 bg-paper-2 border-b border-hair scroll-mt-36">
+      <section id="zastosowanie" className="py-16 md:py-24 bg-paper-2 border-b border-hair scroll-mt-40">
         <div className="wrap space-y-10">
           <div className="max-w-[62ch]">
             <div className="eyebrow">{product.scenarios.eyebrow}</div>
@@ -148,7 +148,7 @@ export function OrgProductLandingClient({ product }: { product: OrgProductConfig
       </section>
 
       {/* 3. ZAKRES FUNKCJI */}
-      <section id="mozliwosci" className="py-16 md:py-24 border-b border-hair scroll-mt-36">
+      <section id="mozliwosci" className="py-16 md:py-24 border-b border-hair scroll-mt-40">
         <div className="wrap space-y-10">
           <div className="max-w-[62ch]">
             <div className="eyebrow">{product.modules.eyebrow}</div>
@@ -171,7 +171,7 @@ export function OrgProductLandingClient({ product }: { product: OrgProductConfig
       </section>
 
       {/* 4. MODELE WDROŻENIA W ORGANIZACJI */}
-      <section id="wdrozenie-w-firmie" className="py-16 md:py-24 bg-paper-2 border-b border-hair scroll-mt-36">
+      <section id="wdrozenie-w-firmie" className="py-16 md:py-24 bg-paper-2 border-b border-hair scroll-mt-40">
         <div className="wrap space-y-10">
           <div className="max-w-[62ch]">
             <div className="eyebrow">{product.deployments.eyebrow}</div>
@@ -235,7 +235,7 @@ export function OrgProductLandingClient({ product }: { product: OrgProductConfig
       </section>
 
       {/* 5. BEZPIECZEŃSTWO I PRYWATNOŚĆ (CIEMNA SEKCJA) */}
-      <section id="bezpieczenstwo" className="py-16 md:py-24 bg-ink text-paper border-b border-white/10 scroll-mt-36">
+      <section id="bezpieczenstwo" className="py-16 md:py-24 bg-ink text-paper border-b border-white/10 scroll-mt-40">
         <div className="wrap space-y-10">
           <div className="max-w-[62ch]">
             <div className="kicker text-accent-hi mb-4 flex items-center gap-3 before:content-[''] before:w-[22px] before:h-px before:bg-accent-hi">
@@ -265,7 +265,7 @@ export function OrgProductLandingClient({ product }: { product: OrgProductConfig
       </section>
 
       {/* 6. URUCHOMIENIE W 4 KROKACH */}
-      <section id="rollout" className="py-16 md:py-24 border-b border-hair scroll-mt-36">
+      <section id="rollout" className="py-16 md:py-24 border-b border-hair scroll-mt-40">
         <div className="wrap space-y-10">
           <div className="max-w-[62ch]">
             <div className="eyebrow">{product.rollout.eyebrow}</div>
@@ -288,7 +288,7 @@ export function OrgProductLandingClient({ product }: { product: OrgProductConfig
       </section>
 
       {/* 7. FORMULARZ + FAQ + LINK DO CASE STUDY */}
-      <section id="formularz" className="py-16 md:py-24 bg-paper-2 border-b border-hair scroll-mt-36">
+      <section id="formularz" className="py-16 md:py-24 bg-paper-2 border-b border-hair scroll-mt-40">
         <div className="wrap grid lg:grid-cols-[1fr_1.15fr] gap-12 items-start">
           <div className="space-y-8">
             <div>
@@ -315,7 +315,7 @@ export function OrgProductLandingClient({ product }: { product: OrgProductConfig
               </div>
             )}
 
-            <div id="faq" className="space-y-3 scroll-mt-36">
+            <div id="faq" className="space-y-3 scroll-mt-40">
               <div className="kicker text-ink-faint">{product.faq.eyebrow}</div>
               <h3 className="text-xl font-medium">{product.faq.h2}</h3>
               <div className="divide-y divide-hair border border-hair bg-card rounded overflow-hidden">

@@ -36,6 +36,8 @@ export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const suppressNextFocusOpenRef = useRef<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -52,8 +54,11 @@ export function Header() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && openDropdown) {
+        const current = openDropdown;
+        suppressNextFocusOpenRef.current = current;
         setOpenDropdown(null);
+        buttonRefs.current[current]?.focus();
       }
     };
     const onPointerDown = (e: MouseEvent) => {
@@ -67,7 +72,7 @@ export function Header() {
       window.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('mousedown', onPointerDown);
     };
-  }, []);
+  }, [openDropdown]);
 
   return (
     <header
@@ -85,32 +90,51 @@ export function Header() {
             item.children ? (
               <div
                 key={item.label}
-                className="relative group"
-                onMouseLeave={() => {
-                  if (openDropdown === item.label) setOpenDropdown(null);
+                className="relative"
+                onMouseEnter={() => setOpenDropdown(item.label)}
+                onMouseLeave={() =>
+                  setOpenDropdown((prev) => (prev === item.label ? null : prev))
+                }
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setOpenDropdown((prev) => (prev === item.label ? null : prev));
+                  }
                 }}
               >
                 <button
+                  ref={(el) => {
+                    buttonRefs.current[item.label] = el;
+                  }}
                   type="button"
                   aria-expanded={openDropdown === item.label}
                   aria-haspopup="true"
-                  onClick={() =>
-                    setOpenDropdown((prev) => (prev === item.label ? null : item.label))
-                  }
+                  onFocus={() => {
+                    if (suppressNextFocusOpenRef.current === item.label) {
+                      suppressNextFocusOpenRef.current = null;
+                      return;
+                    }
+                    setOpenDropdown(item.label);
+                  }}
+                  onClick={() => {
+                    suppressNextFocusOpenRef.current = null;
+                    setOpenDropdown((prev) => (prev === item.label ? null : item.label));
+                  }}
                   className={`flex items-center gap-1.5 text-[13.5px] hover:text-accent transition-colors py-6 ${
                     item.prefix && pathname?.startsWith(item.prefix) ? 'text-accent' : 'text-ink-soft'
                   }`}
                 >
                   {item.label}
                   <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 ${
+                    className={`w-3.5 h-3.5 transition-transform ${
                       openDropdown === item.label ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
                 <div
-                  className={`absolute top-full left-1/2 -translate-x-1/2 w-[290px] bg-card border border-hair rounded shadow-lift transition-all duration-200 group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible ${
-                    openDropdown === item.label ? 'opacity-100 visible' : 'opacity-0 invisible'
+                  className={`absolute top-full left-1/2 -translate-x-1/2 w-[290px] bg-card border border-hair rounded shadow-lift transition-all duration-200 ${
+                    openDropdown === item.label
+                      ? 'opacity-100 visible'
+                      : 'opacity-0 invisible pointer-events-none'
                   }`}
                 >
                   {item.children.map((c) => (

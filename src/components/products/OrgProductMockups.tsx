@@ -14,13 +14,13 @@ export function SpeakeysOrgMockup() {
           <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
           <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
           <span className="ml-2 font-mono text-[11px] text-slate-300">
-            Speakeys · macOS Menu Bar · EU (Mistral)
+            Speakeys · macOS Menu Bar · Cloud (Mistral EU)
           </span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {[
             { id: 'dictate', label: 'Prawy ⌘ · Dyktowanie' },
-            { id: 'masking', label: 'Lewy ⌥ · Edycja + RODO' },
+            { id: 'masking', label: 'Lewy ⌥ · Edycja + maskowanie' },
             { id: 'calendar', label: 'Akcje dnia' },
           ].map((t) => (
             <button
@@ -55,7 +55,7 @@ export function SpeakeysOrgMockup() {
               </p>
               <div className="pt-2 border-t border-white/10 flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
                 <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10">
-                  Voxtral Small 3 · EU
+                  Speakeys Cloud · Mistral EU
                 </span>
                 <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10">
                   Wbudowany mikrofon
@@ -116,8 +116,8 @@ export function SpeakeysOrgMockup() {
             <div className="text-[11px] text-slate-300 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
               <span>
-                Dane wrażliwe (PESEL, NIP, REGON, konta, e-maile, telefony, adresy) nie opuszczają
-                Maca podczas edycji AI.
+                Zaznaczony tekst jest maskowany lokalnie przed wysłaniem do edycji AI (nie dotyczy
+                nagrania ani imion i nazwisk).
               </span>
             </div>
           </div>

@@ -435,7 +435,7 @@ export function ProductLandingClient({
       </section>
 
       {/* 7.3 PROBLEM (Jasne tło #F6F4EF) */}
-      <section id="problem" className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200/80 scroll-mt-36">
+      <section id="problem" className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200/80 scroll-mt-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
             <div className="font-mono text-xs uppercase tracking-wider text-[#2E4AE6] font-semibold">
@@ -474,7 +474,7 @@ export function ProductLandingClient({
       </section>
 
       {/* 7.4 JAK DZIAŁA izzyDAY (Sticky scroll: 4 kroki po lewej, makieta po prawej) */}
-      <section id="jak-dziala" className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200 scroll-mt-36">
+      <section id="jak-dziala" className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200 scroll-mt-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3 mb-12">
             <div className="font-mono text-xs uppercase tracking-wider text-[#2E4AE6] font-semibold">
@@ -568,7 +568,7 @@ export function ProductLandingClient({
       {/* 7.5 PULPIT ZARZĄDU (Ciemne tło #121826) */}
       <section
         id="pulpit"
-        className="py-16 sm:py-24 bg-[#121826] text-slate-100 border-b border-slate-800 scroll-mt-36"
+        className="py-16 sm:py-24 bg-[#121826] text-slate-100 border-b border-slate-800 scroll-mt-40"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl space-y-3">
@@ -606,7 +606,7 @@ export function ProductLandingClient({
       <section
         id="dla-kogo"
         ref={industriesRef}
-        className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200 scroll-mt-36"
+        className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200 scroll-mt-40"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
@@ -743,7 +743,7 @@ export function ProductLandingClient({
       <section
         id="bezpieczenstwo"
         ref={securityRef}
-        className="py-16 sm:py-24 bg-[#0B0F17] text-slate-100 border-b border-slate-800 scroll-mt-36"
+        className="py-16 sm:py-24 bg-[#0B0F17] text-slate-100 border-b border-slate-800 scroll-mt-40"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
@@ -942,7 +942,7 @@ export function ProductLandingClient({
       {/* 7.9 WDROŻENIE W 4 KROKACH */}
       <section
         id="wdrozenie"
-        className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200 scroll-mt-36"
+        className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200 scroll-mt-40"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl space-y-3">
@@ -981,7 +981,7 @@ export function ProductLandingClient({
       {/* 7.10 FORMULARZ */}
       <section
         id="formularz"
-        className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200 scroll-mt-36"
+        className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200 scroll-mt-40"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-3 text-center max-w-2xl mx-auto">
@@ -1007,7 +1007,7 @@ export function ProductLandingClient({
       </section>
 
       {/* 7.11 FAQ (6 pytań) */}
-      <section id="faq" className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200 scroll-mt-36">
+      <section id="faq" className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200 scroll-mt-40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="space-y-3">
             <div className="font-mono text-xs uppercase tracking-wider text-[#2E4AE6] font-semibold">
