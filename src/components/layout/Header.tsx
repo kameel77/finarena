@@ -61,16 +61,16 @@ export function Header() {
         buttonRefs.current[current]?.focus();
       }
     };
-    const onPointerDown = (e: MouseEvent) => {
+    const onPointerDown = (e: PointerEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('pointerdown', onPointerDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('pointerdown', onPointerDown);
     };
   }, [openDropdown]);
 
@@ -115,9 +115,18 @@ export function Header() {
                     }
                     setOpenDropdown(item.label);
                   }}
-                  onClick={() => {
+                  onBlur={() => {
+                    if (suppressNextFocusOpenRef.current === item.label) {
+                      suppressNextFocusOpenRef.current = null;
+                    }
+                  }}
+                  onClick={(e) => {
                     suppressNextFocusOpenRef.current = null;
-                    setOpenDropdown((prev) => (prev === item.label ? null : item.label));
+                    if (e.detail === 0) {
+                      setOpenDropdown((prev) => (prev === item.label ? null : item.label));
+                    } else {
+                      setOpenDropdown(item.label);
+                    }
                   }}
                   className={`flex items-center gap-1.5 text-[13.5px] hover:text-accent transition-colors py-6 ${
                     item.prefix && pathname?.startsWith(item.prefix) ? 'text-accent' : 'text-ink-soft'
