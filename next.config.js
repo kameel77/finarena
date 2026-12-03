@@ -10,6 +10,7 @@ const nextConfig = {
       { source: '/uslugi/rozwoj-przywodztwa', destination: '/leadership#przywodztwo', permanent: true },
       { source: '/uslugi/innowacje-kultura-organizacji', destination: '/leadership#kultura', permanent: true },
       { source: '/uslugi/gallup-mapy-kompetencji', destination: '/leadership/mapy-kompetencji', permanent: true },
+      { source: '/produkty/groupos', destination: '/produkty/izzyday', permanent: true },
     ];
   },
   output: 'standalone',

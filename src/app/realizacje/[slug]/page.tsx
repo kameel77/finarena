@@ -6,6 +6,7 @@ import { Block, Bullets } from '@/components/ui/PageHero';
 import { CaseVideo } from '@/components/ui/CaseVideo';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { cases, getCase } from '@/lib/cases';
+import { getProductBySlug } from '@/content/products';
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
@@ -34,6 +35,7 @@ export default function CasePage({ params }: { params: { slug: string } }) {
   const c = getCase(params.slug);
   if (!c) notFound();
   const others = cases.filter((x) => x.slug !== c.slug);
+  const matchingProduct = getProductBySlug(c.slug);
 
   return (
     <>
@@ -56,6 +58,11 @@ export default function CasePage({ params }: { params: { slug: string } }) {
               <a href={c.productUrl} target="_blank" rel="noopener" className="chip shrink-0 hover:border-accent hover:text-accent">
                 {c.productUrl.replace(/^https?:\/\//, '')} ↗
               </a>
+            ) : null}
+            {matchingProduct && !matchingProduct.noindex ? (
+              <Link href={`/produkty/${matchingProduct.slug}`} className="chip shrink-0 border-accent/40 text-accent hover:bg-accent hover:text-white transition-colors">
+                Wdrożenie w organizacji →
+              </Link>
             ) : null}
             {c.tags.map((t) => (
               <span key={t} className="chip shrink-0">{t}</span>

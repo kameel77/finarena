@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getAllProducts, getProductBySlug } from '@/content/products';
 import { ProductLandingClient } from '@/components/products/ProductLandingClient';
+import { OrgProductLandingClient } from '@/components/products/OrgProductLandingClient';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://finarena.pl';
 
@@ -17,6 +18,12 @@ export function generateMetadata({
 }: {
   params: { slug: string };
 }): Metadata {
+  if (params.slug === 'groupos') {
+    return {
+      title: 'izzyDAY — Wdrożenie Enterprise | Finarena',
+    };
+  }
+
   const isProd = process.env.NODE_ENV === 'production';
   const product = getProductBySlug(params.slug);
   if (!product || (product.noindex && isProd)) {
@@ -85,6 +92,10 @@ export default function ProductPage({
   params: { slug: string };
   searchParams?: { v?: string };
 }) {
+  if (params.slug === 'groupos') {
+    permanentRedirect('/produkty/izzyday');
+  }
+
   const isProd = process.env.NODE_ENV === 'production';
   const product = getProductBySlug(params.slug);
   if (!product || (product.noindex && isProd)) {
@@ -93,13 +104,22 @@ export default function ProductPage({
 
   const canonicalUrl = `${SITE_URL}${product.seo.canonicalPath}`;
 
-  // Schema.org SoftwareApplication — bez fikcyjnych ocen (aggregateRating) i recenzji (review)
+  const featureList =
+    product.featureList ??
+    (product.layoutKind === 'org-product'
+      ? product.modules.items.map((m) => m.title)
+      : product.traceability?.map((t) => t.feature) ??
+        product.howItWorks.steps.map((s) => s.title));
+
   const softwareApplicationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: product.name,
     applicationCategory: product.category,
-    operatingSystem: 'Web, Cloud (EU), Dedicated VPS (Docker / Linux)',
+    operatingSystem:
+      product.slug === 'speakeys'
+        ? 'macOS 14+ (Apple Silicon, Intel)'
+        : 'Web, Cloud (EU), Dedicated VPS (Docker / Linux)',
     inLanguage: 'pl-PL',
     url: canonicalUrl,
     description: product.seo.description,
@@ -108,10 +128,7 @@ export default function ProductPage({
       name: 'Finarena Sp. z o.o.',
       url: SITE_URL,
     },
-    featureList:
-      product.featureList ??
-      product.traceability?.map((t) => t.feature) ??
-      product.howItWorks.steps.map((s) => s.title),
+    featureList,
   };
 
   const faqJsonLd = {
@@ -139,7 +156,11 @@ export default function ProductPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <ProductLandingClient product={product} initialVariantParam={variantParam} />
+      {product.layoutKind === 'org-product' ? (
+        <OrgProductLandingClient product={product} />
+      ) : (
+        <ProductLandingClient product={product} initialVariantParam={variantParam} />
+      )}
     </>
   );
 }

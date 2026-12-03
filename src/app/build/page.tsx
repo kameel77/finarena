@@ -90,6 +90,12 @@ export default function BuildPage() {
 
       <Block id="ai" eyebrow="Zakres" title="Wdrożenia AI">
         <Bullets items={ai} />
+        <p className="mt-6 text-[13.5px] text-ink-mute">
+          Szukasz gotowego narzędzia AI zamiast budowy od zera?{' '}
+          <Link href="/produkty" className="text-accent font-medium hover:text-accent-hi">
+            Zobacz nasze produkty własne (izzyDAY z MCP, Speakeys) →
+          </Link>
+        </p>
       </Block>
 
       <Block id="automatyzacja" eyebrow="Zakres" title="Automatyzacja procesów i integracje">

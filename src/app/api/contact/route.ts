@@ -33,7 +33,7 @@ export async function POST(req: Request) {
       },
     });
 
-    const targetEmail = process.env.GMAIL_RECEIVER || process.env.GMAIL_USER;
+    const targetEmail = process.env.GMAIL_RECEIVER || process.env.GMAIL_USER || 'hello@finarena.pl';
 
     const senderName = process.env.GMAIL_SENDER_NAME || 'Finarena Formularz';
 

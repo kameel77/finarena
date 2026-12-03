@@ -1,21 +1,27 @@
-import { grouposProduct } from './groupos';
+import { izzydayProduct } from './izzyday';
+import { speakeysProduct } from './speakeys';
+import { talentpilotProduct } from './talentpilot';
 import { sampleSubcontractorProduct } from './sample-product';
-import type { ProductConfig } from './types';
+import type { AnyProductConfig } from './types';
 
-export const PRODUCTS_BY_SLUG: Record<string, ProductConfig> = {
-  [grouposProduct.slug]: grouposProduct,
+export const PRODUCTS_BY_SLUG: Record<string, AnyProductConfig> = {
+  [izzydayProduct.slug]: izzydayProduct,
+  [speakeysProduct.slug]: speakeysProduct,
+  [talentpilotProduct.slug]: talentpilotProduct,
   [sampleSubcontractorProduct.slug]: sampleSubcontractorProduct,
 };
 
-export function getProductBySlug(slug: string): ProductConfig | null {
+export function getProductBySlug(slug: string): AnyProductConfig | null {
   return PRODUCTS_BY_SLUG[slug] ?? null;
 }
 
-export function getAllProducts(options?: { includeNoindex?: boolean }): ProductConfig[] {
+export function getAllProducts(options?: { includeNoindex?: boolean }): AnyProductConfig[] {
   const all = Object.values(PRODUCTS_BY_SLUG);
   if (options?.includeNoindex) return all;
   return all.filter((p) => !p.noindex);
 }
 
 export * from './types';
-export { grouposProduct, DEMO_BOOKING_URL } from './groupos';
+export { izzydayProduct, DEMO_BOOKING_URL } from './izzyday';
+export { speakeysProduct } from './speakeys';
+export { talentpilotProduct } from './talentpilot';

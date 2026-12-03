@@ -8,8 +8,8 @@ const contactInfo = [
   {
     icon: <Mail className="w-6 h-6 text-primary" />,
     title: 'Napisz do nas',
-    value: 'kontakt@finarena.pl',
-    href: 'mailto:kontakt@finarena.pl',
+    value: 'hello@finarena.pl',
+    href: 'mailto:hello@finarena.pl',
     description: 'Najszybsza opcja na początek'
   },
   {
@@ -290,7 +290,7 @@ export function ContactPageClient() {
                   </button>
                   {formStatus === 'error' && (
                     <div className="mt-4 p-4 rounded-xl bg-red-50 text-red-600 text-sm border border-red-100">
-                      Podczas wysyłania formularza wystąpił błąd. Skontaktuj się z nami bezpośrednio pod adresem kontakt@finarena.pl
+                      Podczas wysyłania formularza wystąpił błąd. Skontaktuj się z nami bezpośrednio pod adresem hello@finarena.pl
                     </div>
                   )}
                   <p className="text-xs text-text-light text-center mt-4">

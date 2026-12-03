@@ -1,5 +1,5 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getProductBySlug } from '@/content/products';
 
 export default function ProductSlugLayout({
@@ -9,6 +9,10 @@ export default function ProductSlugLayout({
   children: React.ReactNode;
   params: { slug: string };
 }) {
+  if (params.slug === 'groupos') {
+    permanentRedirect('/produkty/izzyday');
+  }
+
   const product = getProductBySlug(params.slug);
   if (!product) {
     notFound();

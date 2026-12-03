@@ -8,6 +8,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { triggerHaptic } from '@/lib/haptics';
 
+const products = [
+  { href: '/produkty', label: 'Wszystkie produkty', hint: 'izzyDAY · Speakeys · TalentPilot' },
+  { href: '/produkty/izzyday', label: 'izzyDAY', hint: 'CRM, projekty i AI (MCP) dla firm' },
+  { href: '/produkty/speakeys', label: 'Speakeys', hint: 'Dyktowanie i edycja głosem na macOS' },
+  { href: '/produkty/talentpilot', label: 'TalentPilot', hint: 'Matryce talentów CliftonStrengths®' },
+];
+
 const sectors = [
   { href: '/sektory/automotive', label: 'Automotive', hint: 'Motolia · CarSalon' },
   { href: '/sektory/legal', label: 'Legal', hint: 'Votenti · iDOXXY' },
@@ -17,7 +24,8 @@ const sectors = [
 const nav = [
   { href: '/build', label: 'Build' },
   { href: '/leadership', label: 'Leadership' },
-  { label: 'Sektory', children: sectors },
+  { label: 'Produkty', prefix: '/produkty', children: products },
+  { label: 'Sektory', prefix: '/sektory', children: sectors },
   { href: '/realizacje', label: 'Realizacje' },
   { href: '/ludzie', label: 'Ludzie' },
   { href: '/kontakt', label: 'Kontakt' },
@@ -37,10 +45,6 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  if (pathname?.startsWith('/produkty')) {
-    return null;
-  }
-
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-300 ${
@@ -56,7 +60,11 @@ export function Header() {
           {nav.map((item) =>
             item.children ? (
               <div key={item.label} className="relative group">
-                <button className="flex items-center gap-1.5 text-[13.5px] text-ink-soft hover:text-accent transition-colors py-6">
+                <button
+                  className={`flex items-center gap-1.5 text-[13.5px] hover:text-accent transition-colors py-6 ${
+                    item.prefix && pathname?.startsWith(item.prefix) ? 'text-accent' : 'text-ink-soft'
+                  }`}
+                >
                   {item.label}
                   <ChevronDown className="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
                 </button>

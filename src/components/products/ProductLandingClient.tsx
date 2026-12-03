@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Briefcase,
   Building2,
   CalendarRange,
@@ -21,12 +22,10 @@ import {
   KeyRound,
   Layers,
   Lock,
-  Menu,
   Shield,
   ShieldCheck,
   Sparkles,
   Wrench,
-  X,
 } from 'lucide-react';
 import type { ProductConfig, ProductIndustryCard, ProductSecurityFeature } from '@/content/products/types';
 import {
@@ -112,7 +111,6 @@ export function ProductLandingClient({
   const [h1Variant, setH1Variant] = useState<H1Variant>(() =>
     initialVariantParam === 'b' ? 'b' : 'a'
   );
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeStickyStep, setActiveStickyStep] = useState<number>(0);
   const [activeFormTab, setActiveFormTab] = useState<'demo' | 'beta'>('demo');
   const [preferredHostingOverride, setPreferredHostingOverride] = useState<string | null>(null);
@@ -168,7 +166,7 @@ export function ProductLandingClient({
     return () => observer.disconnect();
   }, [product.slug, h1Variant]);
 
-  // Sticky scroll w sekcji 7.4 (Jak działa GroupOS)
+  // Sticky scroll w sekcji 7.4 (Jak działa izzyDAY)
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
     const observers: IntersectionObserver[] = [];
@@ -206,7 +204,6 @@ export function ProductLandingClient({
     } else {
       trackProductEvent('cta_beta_click', product.slug, h1Variant, { source });
     }
-    setMobileMenuOpen(false);
     const el = document.getElementById('formularz');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -215,42 +212,31 @@ export function ProductLandingClient({
 
   const handleSecurityAnchorClick = (source: string) => {
     trackProductEvent('cta_security_click', product.slug, h1Variant, { source });
-    setMobileMenuOpen(false);
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--brand-bg-light)] text-[var(--brand-text-light)] font-sans">
-      {/* 5.2 Własny nagłówek produktu (bez głównej nawigacji Finareny) */}
-      <header className="sticky top-0 z-50 bg-[#0B0F17]/95 backdrop-blur-md border-b border-slate-800 text-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+    <div className="min-h-screen flex flex-col pt-[74px] bg-[var(--brand-bg-light)] text-[var(--brand-text-light)] font-sans">
+      {/* Pasek nawigacji sekcji produktu pod głównym Headerem Finarena */}
+      <div className="sticky top-[74px] z-30 bg-[#0B0F17]/95 backdrop-blur-md border-b border-slate-800 text-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 shrink-0">
             <Link
-              href={`/produkty/${product.slug}`}
-              className="inline-flex items-center gap-2.5 text-white font-semibold tracking-tight"
-              aria-label={`${product.name} — strona produktu`}
-            >
-              <span className="w-8 h-8 rounded-lg bg-[#3554F2] flex items-center justify-center text-white shadow-sm">
-                <Layers className="w-4 h-4" />
-              </span>
-              <span className="text-base font-semibold tracking-tight">{product.name}</span>
-              <span className="hidden sm:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-                by Finarena
-              </span>
-            </Link>
-
-            <Link
-              href="/"
-              prefetch={false}
-              className="hidden xl:inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white transition-colors pl-3 border-l border-slate-800"
+              href="/produkty"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>finarena.pl</span>
+              <span>Produkty własne</span>
             </Link>
+            <span className="text-slate-600">/</span>
+            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white">
+              <Layers className="w-3.5 h-3.5 text-indigo-400" />
+              {product.name}
+            </span>
           </div>
 
           <nav
             aria-label="Nawigacja sekcji produktu"
-            className="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-200"
+            className="hidden lg:flex items-center gap-5 text-xs font-medium text-slate-300"
           >
             {product.navAnchors.map((a) => (
               <a
@@ -266,68 +252,32 @@ export function ProductLandingClient({
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 shrink-0">
+            {product.externalUrl && (
+              <a
+                href={product.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-slate-300 hover:text-white transition-colors px-2.5 py-1 rounded border border-slate-700"
+              >
+                <span>{product.externalUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+            )}
             <a
               href="#formularz"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToForm('demo', 'header_cta');
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3554F2] hover:bg-[#2844D8] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#3554F2] hover:bg-[#2844D8] text-white text-xs font-semibold transition-colors shadow-sm"
             >
               <span>{product.hero.primaryCta.label}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3 h-3" />
             </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-expanded={mobileMenuOpen}
-              aria-label="Otwórz menu sekcji produktu"
-              className="lg:hidden p-2 rounded-lg border border-slate-700 text-slate-200 hover:text-white hover:bg-slate-800"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
         </div>
-
-        {/* Mobilne menu sekcji produktu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-800 bg-[#0B0F17] px-4 py-4 space-y-3">
-            <div className="grid grid-cols-2 gap-2">
-              {product.navAnchors.map((a) => (
-                <a
-                  key={a.id}
-                  href={`#${a.id}`}
-                  onClick={() => {
-                    if (a.id === 'bezpieczenstwo') handleSecurityAnchorClick('mobile_nav');
-                    setMobileMenuOpen(false);
-                  }}
-                  className="px-3 py-2 rounded-lg bg-[#121826] text-xs font-medium text-slate-200 hover:text-white"
-                >
-                  {a.label}
-                </a>
-              ))}
-            </div>
-            <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
-              <Link href="/" prefetch={false} className="inline-flex items-center gap-1.5 hover:text-white">
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Wróć na finarena.pl</span>
-              </Link>
-              <a
-                href="#formularz"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToForm('beta', 'mobile_nav_beta');
-                }}
-                className="text-indigo-300 font-medium"
-              >
-                Zapisy do bety →
-              </a>
-            </div>
-          </div>
-        )}
-      </header>
+      </div>
 
       {/* 7.1 HERO (Ciemne tło #0B0F17) */}
       <section
@@ -443,7 +393,7 @@ export function ProductLandingClient({
         </div>
       </section>
 
-      {/* SEKCJA IZOLACJI DANYCH (M5) — Filar GroupOS: ta sama baza, różne uprawnienia */}
+      {/* SEKCJA IZOLACJI DANYCH (M5) — Filar izzyDAY: ta sama baza, różne uprawnienia */}
       <section
         id="izolacja"
         aria-label="Izolacja danych i uprawnienia w grupie"
@@ -468,7 +418,7 @@ export function ProductLandingClient({
       </section>
 
       {/* 7.3 PROBLEM (Jasne tło #F6F4EF) */}
-      <section id="problem" className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200/80">
+      <section id="problem" className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200/80 scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
             <div className="font-mono text-xs uppercase tracking-wider text-[#2E4AE6] font-semibold">
@@ -506,8 +456,8 @@ export function ProductLandingClient({
         </div>
       </section>
 
-      {/* 7.4 JAK DZIAŁA GROUPOS (Sticky scroll: 4 kroki po lewej, makieta po prawej) */}
-      <section id="jak-dziala" className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200">
+      {/* 7.4 JAK DZIAŁA izzyDAY (Sticky scroll: 4 kroki po lewej, makieta po prawej) */}
+      <section id="jak-dziala" className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200 scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3 mb-12">
             <div className="font-mono text-xs uppercase tracking-wider text-[#2E4AE6] font-semibold">
@@ -569,7 +519,7 @@ export function ProductLandingClient({
             </div>
 
             {/* Prawa kolumna: Sticky makieta na desktopie z płynnym przejściem 300 ms */}
-            <div className="hidden lg:block lg:col-span-7 sticky top-24 space-y-4">
+            <div className="hidden lg:block lg:col-span-7 sticky top-36 space-y-4">
               <div className="flex items-center justify-between bg-slate-100 border border-slate-200 rounded-xl p-1.5">
                 {product.howItWorks.steps.map((st, idx) => (
                   <button
@@ -601,7 +551,7 @@ export function ProductLandingClient({
       {/* 7.5 PULPIT ZARZĄDU (Ciemne tło #121826) */}
       <section
         id="pulpit"
-        className="py-16 sm:py-24 bg-[#121826] text-slate-100 border-b border-slate-800"
+        className="py-16 sm:py-24 bg-[#121826] text-slate-100 border-b border-slate-800 scroll-mt-36"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl space-y-3">
@@ -639,7 +589,7 @@ export function ProductLandingClient({
       <section
         id="dla-kogo"
         ref={industriesRef}
-        className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200"
+        className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200 scroll-mt-36"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
@@ -699,7 +649,7 @@ export function ProductLandingClient({
                     </div>
                   </div>
                   <div className="pt-3 border-t border-slate-100 text-xs text-slate-800 leading-relaxed">
-                    <strong className="text-[#2E4AE6]">W GroupOS:</strong> {ind.solution}
+                    <strong className="text-[#2E4AE6]">W {product.name}:</strong> {ind.solution}
                   </div>
                 </div>
               ))}
@@ -749,7 +699,7 @@ export function ProductLandingClient({
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <span className="text-xs text-slate-300">
-                  Kliknięcie automatycznie przełączy formularz na zapisy do bety
+                  Kliknięcie automatycznie przełączy formularz na zgłoszenie pilotażu
                 </span>
               </div>
             </div>
@@ -776,7 +726,7 @@ export function ProductLandingClient({
       <section
         id="bezpieczenstwo"
         ref={securityRef}
-        className="py-16 sm:py-24 bg-[#0B0F17] text-slate-100 border-b border-slate-800"
+        className="py-16 sm:py-24 bg-[#0B0F17] text-slate-100 border-b border-slate-800 scroll-mt-36"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
@@ -876,7 +826,7 @@ export function ProductLandingClient({
                 {product.security.rodoBlock.title}
               </h3>
             </div>
-            <ul className="grid md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-200">
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm text-slate-200">
               {product.security.rodoBlock.bullets.map((b) => (
                 <li
                   key={b}
@@ -975,7 +925,7 @@ export function ProductLandingClient({
       {/* 7.9 WDROŻENIE W 4 KROKACH */}
       <section
         id="wdrozenie"
-        className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200"
+        className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200 scroll-mt-36"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl space-y-3">
@@ -1011,10 +961,10 @@ export function ProductLandingClient({
         </div>
       </section>
 
-      {/* 7.10 FORMULARZ: DEMO + ZAPISY DO BETY */}
+      {/* 7.10 FORMULARZ */}
       <section
         id="formularz"
-        className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200 scroll-mt-16"
+        className="py-16 sm:py-24 bg-[#F6F4EF] text-slate-900 border-b border-slate-200 scroll-mt-36"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-3 text-center max-w-2xl mx-auto">
@@ -1040,7 +990,7 @@ export function ProductLandingClient({
       </section>
 
       {/* 7.11 FAQ (6 pytań) */}
-      <section id="faq" className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200">
+      <section id="faq" className="py-16 sm:py-24 bg-white text-slate-900 border-b border-slate-200 scroll-mt-36">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="space-y-3">
             <div className="font-mono text-xs uppercase tracking-wider text-[#2E4AE6] font-semibold">
@@ -1083,7 +1033,7 @@ export function ProductLandingClient({
         </div>
       </section>
 
-      {/* 7.12 KOŃCOWE WEZWANIE DO DZIAŁANIA I STOPKA PRODUKTU */}
+      {/* 7.12 KOŃCOWE WEZWANIE DO DZIAŁANIA */}
       <section className="bg-[#0B0F17] text-slate-100 py-16 sm:py-20 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white">
@@ -1104,45 +1054,20 @@ export function ProductLandingClient({
               <span>{product.finalCta.ctaLabel}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
+            {product.externalUrl && (
+              <a
+                href={product.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-[#161F31] hover:bg-[#1E2940] border border-slate-700 text-slate-100 text-sm sm:text-base font-medium transition-colors"
+              >
+                <span>Poznaj serwis {product.name}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
           </div>
         </div>
       </section>
-
-      {/* Dyskretna stopka produktu (5.2 & 7.12) */}
-      <footer className="bg-[#080B11] text-slate-300 py-10 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div className="space-y-1.5">
-            <div className="font-semibold text-white">
-              {product.name} to produkt Finarena Sp. z o.o.
-            </div>
-            <div className="text-slate-300">
-              ul. Alternatywy 7/135, 02-775 Warszawa · Przetwarzanie danych w EOG (UE)
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 text-slate-200">
-            <Link href="/" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
-              finarena.pl
-            </Link>
-            <Link
-              href="/polityka-prywatnosci"
-              prefetch={false}
-              className="hover:text-white underline-offset-4 hover:underline"
-            >
-              Polityka prywatności i RODO
-            </Link>
-            <Link href="/kontakt" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
-              Kontakt
-            </Link>
-            <a
-              href="mailto:kontakt@finarena.pl"
-              className="font-mono text-indigo-300 hover:text-indigo-200"
-            >
-              kontakt@finarena.pl
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

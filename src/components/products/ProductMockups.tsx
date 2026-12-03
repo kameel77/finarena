@@ -356,7 +356,7 @@ export function MockupM1ExecutiveScope({ extended = false }: { extended?: boolea
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       role="region"
-      aria-label="Makieta M1: Przełącznik podmiotów i zagregowany pulpit zarządu GroupOS"
+      aria-label="Makieta M1: Przełącznik podmiotów i zagregowany pulpit zarządu izzyDAY"
       className="relative rounded-2xl border border-slate-700/70 bg-[#0F1523] text-slate-100 shadow-2xl overflow-hidden select-none"
     >
       {/* Animowany kursor wskazujący selektor w kroku 1 i 3 */}
@@ -388,7 +388,7 @@ export function MockupM1ExecutiveScope({ extended = false }: { extended?: boolea
           <span className="w-2.5 h-2.5 rounded-full bg-slate-700" />
           <span className="w-2.5 h-2.5 rounded-full bg-slate-700" />
           <span className="ml-2 font-mono text-[11px] text-slate-300 tracking-wide">
-            GroupOS · Pulpit zarządu
+            izzyDAY · Pulpit zarządu
           </span>
         </div>
 
@@ -670,7 +670,7 @@ export function MockupM1ExecutiveDeepDive() {
           <span className="w-2.5 h-2.5 rounded-full bg-slate-700" />
           <span className="w-2.5 h-2.5 rounded-full bg-slate-700" />
           <span className="ml-2 font-mono text-[11px] text-slate-300 tracking-wide">
-            GroupOS · Spółka: Aurora Energy sp. z o.o. · Widok operacyjny
+            izzyDAY · Spółka: Aurora Energy sp. z o.o. · Widok operacyjny
           </span>
         </div>
 
@@ -1042,7 +1042,7 @@ const M2_STEPS: StoryStep[] = [
   {
     id: 'stage_move',
     label: '2. Przesunięcie + Wymagany krok',
-    narrative: 'Karta przesuwa się do etapu Negocjacje: GroupOS wymaga podania konkretnej daty i opisu następnego kroku z klientem.',
+    narrative: 'Karta przesuwa się do etapu Negocjacje: izzyDAY wymaga podania konkretnej daty i opisu następnego kroku z klientem.',
   },
   {
     id: 'my_work_task',
@@ -1401,7 +1401,7 @@ export function MockupM3ProjectsAndCalendar() {
             <div className="rounded-xl bg-[#162038] border border-indigo-400/60 p-3 space-y-1.5 shadow-md">
               <div className="flex items-center justify-between text-[10px] font-mono text-indigo-200">
                 <span className="inline-flex items-center gap-1 font-semibold">
-                  <Bell className="w-3 h-3" /> GroupOS · Powiadomienie
+                  <Bell className="w-3 h-3" /> izzyDAY · Powiadomienie
                 </span>
                 <span>Teraz</span>
               </div>

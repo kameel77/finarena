@@ -11,6 +11,12 @@ function escapeHtml(input: string): string {
     .replace(/'/g, '&#39;');
 }
 
+function asTrimmedString(value: unknown, maxLen?: number): string {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  return typeof maxLen === 'number' ? trimmed.slice(0, maxLen) : trimmed;
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[0-9 +()\-]{0,40}$/;
 
@@ -98,13 +104,13 @@ export async function POST(req: Request) {
     }
 
     // 1. Honeypot protection
-    const honeypot = String(body.website || body.companyWebsite || '').trim();
+    const honeypot = asTrimmedString(body.website) || asTrimmedString(body.companyWebsite);
     if (honeypot.length > 0) {
       return NextResponse.json({ ok: true, message: 'Zgłoszenie przyjęte.' }, { status: 200 });
     }
 
     // 2. Common fields validation
-    const productSlug = String(body.productSlug || 'groupos').trim();
+    const productSlug = asTrimmedString(body.productSlug) || 'izzyday';
     const product = getProductBySlug(productSlug);
     const isProd = process.env.NODE_ENV === 'production';
     if (!product || (product.noindex && isProd)) {
@@ -114,13 +120,20 @@ export async function POST(req: Request) {
       );
     }
 
-    const formType = body.formType === 'beta' ? 'beta' : body.formType === 'demo' ? 'demo' : null;
+    const formType =
+      body.formType === 'beta'
+        ? 'beta'
+        : body.formType === 'demo'
+          ? 'demo'
+          : body.formType === 'org'
+            ? 'org'
+            : null;
     const h1Variant = body.h1Variant === 'b' ? 'b' : 'a';
 
-    const name = String(body.name || '').trim();
-    const email = String(body.email || '').trim();
-    const phone = String(body.phone || '').trim();
-    const company = String(body.company || '').trim();
+    const name = asTrimmedString(body.name);
+    const email = asTrimmedString(body.email);
+    const phone = asTrimmedString(body.phone);
+    const company = asTrimmedString(body.company);
 
     if (body.rodoConsent !== true) {
       return NextResponse.json(
@@ -131,7 +144,20 @@ export async function POST(req: Request) {
 
     if (!formType) {
       return NextResponse.json(
-        { ok: false, message: 'Wybierz wariant formularza (Demo GroupOS lub Beta dla podwykonawców).' },
+        { ok: false, message: 'Wybierz poprawny typ zgłoszenia.' },
+        { status: 400 }
+      );
+    }
+
+    if (formType === 'org' && product.layoutKind !== 'org-product') {
+      return NextResponse.json(
+        { ok: false, message: 'Nieobsługiwany wariant formularza dla tego produktu.' },
+        { status: 400 }
+      );
+    }
+    if ((formType === 'demo' || formType === 'beta') && product.layoutKind === 'org-product') {
+      return NextResponse.json(
+        { ok: false, message: 'Nieobsługiwany wariant formularza dla tego produktu.' },
         { status: 400 }
       );
     }
@@ -197,14 +223,41 @@ export async function POST(req: Request) {
         );
       }
 
-      subjectPrefix = `[GroupOS Demo] ${company} (${entitiesCount} spółek, ${hostingPreference})`;
+      subjectPrefix = `[${product.name} Enterprise] ${company} (${entitiesCount} spółek, ${hostingPreference})`;
       variantDetailsHtml = `
-        <h3>Szczegóły wariantu: Demo GroupOS</h3>
+        <h3>Szczegóły wariantu: Wdrożenie Enterprise (${escapeHtml(product.name)})</h3>
         <ul>
           <li><strong>Liczba spółek:</strong> ${escapeHtml(entitiesCount)}</li>
           <li><strong>Liczba użytkowników:</strong> ${escapeHtml(usersCount)}</li>
           <li><strong>Preferowany hosting:</strong> ${escapeHtml(hostingPreference)}</li>
-          <li><strong>Czego dziś używają:</strong> ${escapeHtml(currentTools || 'Nie podano')}</li>
+          <li><strong>Obecne narzędzia / procesy:</strong> ${escapeHtml(currentTools || 'Nie podano')}</li>
+        </ul>
+      `;
+    } else if (formType === 'org' && product.layoutKind === 'org-product') {
+      const usersCount = String(body.usersCount || '').trim();
+      const deploymentModel = String(body.deploymentModel || '').trim();
+      const notes = String(body.notes || '').trim().slice(0, 1000);
+
+      if (!DEMO_USERS_OPTIONS.includes(usersCount as (typeof DEMO_USERS_OPTIONS)[number])) {
+        return NextResponse.json(
+          { ok: false, message: 'Wybierz orientacyjną liczbę osób w organizacji.' },
+          { status: 400 }
+        );
+      }
+      if (!product.formSection.deploymentOptions.includes(deploymentModel)) {
+        return NextResponse.json(
+          { ok: false, message: 'Wybierz model wdrożenia produktu.' },
+          { status: 400 }
+        );
+      }
+
+      subjectPrefix = `[${product.name} · Wdrożenie w firmie] ${company} (${usersCount} os.)`;
+      variantDetailsHtml = `
+        <h3>Szczegóły wariantu: Wdrożenie w organizacji (${escapeHtml(product.name)})</h3>
+        <ul>
+          <li><strong>Liczba osób:</strong> ${escapeHtml(usersCount)}</li>
+          <li><strong>Preferowany model:</strong> ${escapeHtml(deploymentModel)}</li>
+          ${notes ? `<li><strong>Kontekst wdrożenia:</strong> ${escapeHtml(notes)}</li>` : ''}
         </ul>
       `;
     } else {
@@ -237,9 +290,9 @@ export async function POST(req: Request) {
         );
       }
 
-      subjectPrefix = `[GroupOS Beta Podwykonawcy] ${company} (${industry}, ${teamSize} osób)`;
+      subjectPrefix = `[${product.name} Pilotaż] ${company} (${industry}, ${teamSize} osób)`;
       variantDetailsHtml = `
-        <h3>Szczegóły wariantu: Beta dla podwykonawców</h3>
+        <h3>Szczegóły wariantu: Pilotaż branżowy (${escapeHtml(product.name)})</h3>
         <ul>
           <li><strong>Branża:</strong> ${escapeHtml(industry)}</li>
           <li><strong>Liczba osób:</strong> ${escapeHtml(teamSize)}</li>
@@ -255,8 +308,14 @@ export async function POST(req: Request) {
     const referrer = String(body.referrer || '').trim().slice(0, 300);
 
     const htmlBody = `
-      <h2>Nowe zgłoszenie ze strony produktu: ${escapeHtml(productSlug.toUpperCase())}</h2>
-      <p><strong>Wariant formularza:</strong> ${formType === 'demo' ? 'Demo GroupOS' : 'Beta dla podwykonawców'}</p>
+      <h2>Nowe zgłoszenie ze strony produktu: ${escapeHtml(product.name)}</h2>
+      <p><strong>Wariant formularza:</strong> ${
+        formType === 'demo'
+          ? 'Wdrożenie Enterprise'
+          : formType === 'org'
+            ? 'Wdrożenie w organizacji'
+            : 'Pilotaż branżowy'
+      }</p>
       <p><strong>Imię:</strong> ${escapeHtml(name)}</p>
       <p><strong>E-mail służbowy:</strong> ${escapeHtml(email)}</p>
       <p><strong>Telefon:</strong> ${escapeHtml(phone || 'Nie podano')}</p>
@@ -325,13 +384,13 @@ export async function POST(req: Request) {
       process.env.GMAIL_USER ||
       'hello@finarena.pl';
 
-    const senderName = process.env.GMAIL_SENDER_NAME || 'GroupOS · Finarena';
+    const senderName = process.env.GMAIL_SENDER_NAME || `${product.name} · Finarena`;
 
     await transporter.sendMail({
       from: `"${senderName}" <${process.env.GMAIL_USER}>`,
       to: targetEmail,
       replyTo: email,
-      subject: subjectPrefix,
+      subject: subjectPrefix.replace(/[\r\n]+/g, ' '),
       html: htmlBody,
     });
 

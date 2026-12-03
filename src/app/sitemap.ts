@@ -28,6 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}${route}`,
     lastModified: now,
     changeFrequency: route.startsWith('/produkty') ? 'weekly' : 'monthly',
-    priority: route === '' || route === '/produkty/groupos' ? 1.0 : 0.8,
+    priority: route === '' ? 1.0 : route.startsWith('/produkty') ? 0.9 : 0.8,
   }));
 }

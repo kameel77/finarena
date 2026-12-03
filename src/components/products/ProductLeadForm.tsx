@@ -61,7 +61,7 @@ export function ProductLeadForm({
   const [rodoConsent, setRodoConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
 
-  // Pola Demo GroupOS
+  // Pola Wdrożenia Enterprise
   const [entitiesCount, setEntitiesCount] = useState<string>('2–3');
   const [usersCount, setUsersCount] = useState<string>('11–50');
   const [hostingPreference, setHostingPreference] = useState<string>('Dedykowany VPS');
@@ -197,8 +197,8 @@ export function ProductLeadForm({
         <div className="space-y-2">
           <div className="font-mono text-xs uppercase tracking-wider text-emerald-800 font-semibold">
             {activeFormTab === 'demo'
-              ? 'Zgłoszenie przyjęte · Demo GroupOS'
-              : 'Zgłoszenie przyjęte · Beta dla podwykonawców'}
+              ? `Zgłoszenie przyjęte · ${product.formSection.tabs.demo.label}`
+              : `Zgłoszenie przyjęte · ${product.formSection.tabs.beta.label}`}
           </div>
           <h3 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
             {product.formSection.thankYou.title}
@@ -325,9 +325,9 @@ export function ProductLeadForm({
 
         {/* Pole-pułapka (honeypot) przeciwko spamowi */}
         <div className="sr-only" aria-hidden="true">
-          <label htmlFor="groupos-website-hp">Strona WWW firmy (nie wypełniaj)</label>
+          <label htmlFor="product-website-hp">Strona WWW firmy (nie wypełniaj)</label>
           <input
-            id="groupos-website-hp"
+            id="product-website-hp"
             type="text"
             name="website"
             tabIndex={-1}
@@ -341,13 +341,13 @@ export function ProductLeadForm({
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label
-              htmlFor="groupos-name"
+              htmlFor="product-name"
               className="block text-xs font-semibold text-slate-800 mb-1.5"
             >
               Imię *
             </label>
             <input
-              id="groupos-name"
+              id="product-name"
               name="name"
               type="text"
               required
@@ -362,20 +362,20 @@ export function ProductLeadForm({
 
           <div>
             <label
-              htmlFor="groupos-email"
+              htmlFor="product-email"
               className="block text-xs font-semibold text-slate-800 mb-1.5"
             >
               E-mail służbowy *
             </label>
             <input
-              id="groupos-email"
+              id="product-email"
               name="email"
               type="email"
               required
               value={email}
               onFocus={() => markFormStarted('email')}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="tomasz@twojagrupa.pl"
+              placeholder="tomasz@twojafirma.pl"
               className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2E4AE6] focus:outline-none focus:ring-2 focus:ring-[#2E4AE6]/20"
             />
           </div>
@@ -384,13 +384,13 @@ export function ProductLeadForm({
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label
-              htmlFor="groupos-company"
+              htmlFor="product-company"
               className="block text-xs font-semibold text-slate-800 mb-1.5"
             >
               Firma lub nazwa grupy *
             </label>
             <input
-              id="groupos-company"
+              id="product-company"
               name="company"
               type="text"
               required
@@ -405,13 +405,13 @@ export function ProductLeadForm({
 
           <div>
             <label
-              htmlFor="groupos-phone"
+              htmlFor="product-phone"
               className="block text-xs font-semibold text-slate-800 mb-1.5"
             >
               Telefon (opcjonalny)
             </label>
             <input
-              id="groupos-phone"
+              id="product-phone"
               name="phone"
               type="tel"
               value={phone}
@@ -423,7 +423,7 @@ export function ProductLeadForm({
           </div>
         </div>
 
-        {/* Pola zależne od wariantu: Demo GroupOS */}
+        {/* Pola zależne od wariantu: Wdrożenie Enterprise */}
         {activeFormTab === 'demo' ? (
           <div className="space-y-4 pt-2 border-t border-slate-200">
             <div className="grid sm:grid-cols-3 gap-4">
@@ -505,36 +505,36 @@ export function ProductLeadForm({
 
             <div>
               <label
-                htmlFor="groupos-current-tools"
+                htmlFor="product-current-tools"
                 className="block text-xs font-semibold text-slate-800 mb-1.5"
               >
-                Czego dziś używacie w spółkach? (opcjonalnie)
+                Obecne narzędzia i procesy do integracji (opcjonalnie)
               </label>
               <input
-                id="groupos-current-tools"
+                id="product-current-tools"
                 name="currentTools"
                 type="text"
                 value={currentTools}
                 onFocus={() => markFormStarted('currentTools')}
                 onChange={(e) => setCurrentTools(e.target.value)}
-                placeholder="np. Excel, Pipedrive w jednej spółce, Asana w drugiej, dysk Google..."
+                placeholder="np. Excel, Pipedrive, ERP/księgowość, wewnętrzny obieg umów..."
                 className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2E4AE6] focus:outline-none focus:ring-2 focus:ring-[#2E4AE6]/20"
               />
             </div>
           </div>
         ) : (
-          /* Pola dla wariantu: Beta dla podwykonawców */
+          /* Pola dla wariantu: Pilotaż branżowy */
           <div className="space-y-4 pt-2 border-t border-slate-200">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label
-                  htmlFor="groupos-beta-industry"
+                  htmlFor="product-beta-industry"
                   className="block text-xs font-semibold text-slate-800 mb-1.5"
                 >
                   Branża wykonawcza *
                 </label>
                 <select
-                  id="groupos-beta-industry"
+                  id="product-beta-industry"
                   name="industry"
                   value={industry}
                   onFocus={() => markFormStarted('industry')}
@@ -607,7 +607,7 @@ export function ProductLeadForm({
         <div className="pt-2">
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
-              id="groupos-rodo"
+              id="product-rodo"
               name="rodoConsent"
               type="checkbox"
               required

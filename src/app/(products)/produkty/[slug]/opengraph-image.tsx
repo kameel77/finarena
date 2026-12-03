@@ -27,13 +27,19 @@ export default async function ProductOpenGraphImage({
     return new Response('Not Found', { status: 404 });
   }
   const name = product.name;
+  const monogram = name.charAt(0).toUpperCase();
   const title =
-    product.seo.ogTitle || 'Cała grupa firm. Jeden system. Każda spółka z osobnymi danymi.';
+    product.seo.ogTitle || 'Cała organizacja i grupa spółek. Jeden system dopasowany do procesów.';
   const subtitle =
     product.seo.ogSubtitle ||
-    'Relacje z klientami, projekty, zadania, dokumenty i umowy wszystkich spółek w jednym miejscu. W chmurze w UE albo na Twoim własnym serwerze.';
+    'Relacje z klientami, projekty, dokumenty, umowy i bezpieczny asystent AI (MCP).';
   const bgDark = product.theme.bgDark || '#0B0F17';
   const accent = product.theme.accent || '#4F6BFF';
+  const highlights =
+    product.layoutKind === 'org-product'
+      ? product.seo.ogHighlights
+      : OG_KPIS;
+  const isEnterpriseSuite = product.layoutKind !== 'org-product';
 
   return new ImageResponse(
     (
@@ -73,7 +79,7 @@ export default async function ProductOpenGraphImage({
                 color: '#FFFFFF',
               }}
             >
-              G
+              {monogram}
             </div>
             <div style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.02em' }}>
               {name}
@@ -102,7 +108,7 @@ export default async function ProductOpenGraphImage({
               color: '#CBD5E1',
             }}
           >
-            {`finarena.pl/produkty/${product?.slug || 'groupos'}`}
+            {`finarena.pl/produkty/${product?.slug || 'izzyday'}`}
           </div>
         </div>
 
@@ -130,7 +136,7 @@ export default async function ProductOpenGraphImage({
           </div>
         </div>
 
-        {/* Makieta M1: Przełącznik zakresu grupy + 5 kafelków KPI */}
+        {/* Dolna karta podglądu */}
         <div
           style={{
             display: 'flex',
@@ -142,75 +148,66 @@ export default async function ProductOpenGraphImage({
             padding: '18px 20px',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div
-                style={{
-                  backgroundColor: accent,
-                  color: '#FFFFFF',
-                  fontSize: '13px',
-                  fontWeight: 700,
-                  padding: '5px 12px',
-                  borderRadius: '8px',
-                }}
-              >
-                Grupa — wszystkie
-              </div>
-              <div
-                style={{
-                  backgroundColor: '#1A2337',
-                  color: '#CBD5E1',
-                  fontSize: '13px',
-                  padding: '5px 10px',
-                  borderRadius: '8px',
-                }}
-              >
-                Aurora Tech sp. z o.o.
-              </div>
-              <div
-                style={{
-                  backgroundColor: '#1A2337',
-                  color: '#CBD5E1',
-                  fontSize: '13px',
-                  padding: '5px 10px',
-                  borderRadius: '8px',
-                }}
-              >
-                Nordic Build sp. z o.o.
-              </div>
-              <div
-                style={{
-                  backgroundColor: '#1A2337',
-                  color: '#CBD5E1',
-                  fontSize: '13px',
-                  padding: '5px 10px',
-                  borderRadius: '8px',
-                }}
-              >
-                Vistula Fleet sp. z o.o.
-              </div>
-            </div>
+          {isEnterpriseSuite && (
             <div
               style={{
-                fontSize: '12px',
-                color: '#6EE7B7',
-                backgroundColor: 'rgba(16, 185, 129, 0.14)',
-                padding: '4px 10px',
-                borderRadius: '6px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
               }}
             >
-              Izolacja danych aktywna
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div
+                  style={{
+                    backgroundColor: accent,
+                    color: '#FFFFFF',
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    padding: '5px 12px',
+                    borderRadius: '8px',
+                  }}
+                >
+                  Grupa — wszystkie
+                </div>
+                <div
+                  style={{
+                    backgroundColor: '#1A2337',
+                    color: '#CBD5E1',
+                    fontSize: '13px',
+                    padding: '5px 10px',
+                    borderRadius: '8px',
+                  }}
+                >
+                  Aurora Tech sp. z o.o.
+                </div>
+                <div
+                  style={{
+                    backgroundColor: '#1A2337',
+                    color: '#CBD5E1',
+                    fontSize: '13px',
+                    padding: '5px 10px',
+                    borderRadius: '8px',
+                  }}
+                >
+                  Nordic Build sp. z o.o.
+                </div>
+              </div>
+              <div
+                style={{
+                  fontSize: '12px',
+                  color: '#6EE7B7',
+                  backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                  padding: '4px 10px',
+                  borderRadius: '6px',
+                }}
+              >
+                Izolacja danych aktywna
+              </div>
             </div>
-          </div>
+          )}
 
           <div style={{ display: 'flex', gap: '10px', width: '100%' }}>
-            {OG_KPIS.map((kpi) => (
+            {highlights.map((kpi) => (
               <div
                 key={kpi.label}
                 style={{
@@ -253,9 +250,9 @@ export default async function ProductOpenGraphImage({
             color: '#94A3B8',
           }}
         >
-          <div>Produkt Finarena Sp. z o.o. · Przetwarzanie danych w EOG (UE)</div>
+          <div>Produkt Finarena Sp. z o.o. · Wdrożenia w organizacjach</div>
           <div style={{ color: '#A5B4FC', fontWeight: 600 }}>
-            Chmura UE · Dedykowany VPS
+            finarena.pl/produkty
           </div>
         </div>
       </div>

@@ -138,13 +138,21 @@ export interface ProductFaqItem {
 }
 
 export interface ProductConfig {
+  layoutKind?: 'enterprise-suite';
   slug: string;
   name: string;
+  tagline?: string;
   shortDescription: string;
   category: string;
+  externalUrl?: string;
+  caseStudySlug?: string;
   noindex?: boolean;
   demoBookingUrl?: string;
   contactRecipientEmail: string;
+  deploymentBadges?: string[];
+  audienceSummary?: string;
+  deploymentSummary?: string;
+  securitySummary?: string;
   theme: ProductTheme;
   seo: {
     title: string;
@@ -264,3 +272,124 @@ export interface ProductConfig {
   featureList?: string[];
   traceability?: FeatureTraceItem[];
 }
+
+export interface OrgScenarioCard {
+  id: string;
+  roleTag: string;
+  title: string;
+  description: string;
+}
+
+export interface OrgModuleItem {
+  id: string;
+  title: string;
+  description: string;
+  badge?: string;
+}
+
+export interface OrgDeploymentOption {
+  id: string;
+  badge: string;
+  name: string;
+  forWhom: string;
+  highlights: string[];
+  ctaLabel: string;
+  formOptionValue: string;
+  featured?: boolean;
+}
+
+export interface OrgSecurityPoint {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface OrgProductConfig {
+  layoutKind: 'org-product';
+  slug: 'speakeys' | 'talentpilot';
+  name: string;
+  tagline: string;
+  shortDescription: string;
+  category: string;
+  externalUrl: string;
+  caseStudySlug?: string;
+  noindex?: boolean;
+  contactRecipientEmail: string;
+  deploymentBadges: string[];
+  audienceSummary: string;
+  deploymentSummary: string;
+  securitySummary: string;
+  theme: ProductTheme;
+  seo: {
+    title: string;
+    description: string;
+    canonicalPath: string;
+    ogTitle: string;
+    ogSubtitle: string;
+    ogHighlights: { label: string; value: string; note: string }[];
+  };
+  hero: {
+    eyebrow: string;
+    h1: string;
+    lead: string;
+    primaryCtaLabel: string;
+    externalCtaLabel: string;
+    trustFacts: string[];
+  };
+  scenarios: {
+    eyebrow: string;
+    h2: string;
+    intro: string;
+    items: OrgScenarioCard[];
+  };
+  modules: {
+    eyebrow: string;
+    h2: string;
+    intro: string;
+    items: OrgModuleItem[];
+  };
+  deployments: {
+    eyebrow: string;
+    h2: string;
+    intro: string;
+    options: OrgDeploymentOption[];
+    pricingNote: string;
+  };
+  security: {
+    eyebrow: string;
+    h2: string;
+    intro: string;
+    points: OrgSecurityPoint[];
+    rodoNote: string;
+  };
+  rollout: {
+    eyebrow: string;
+    h2: string;
+    intro: string;
+    steps: ProductOnboardingStep[];
+  };
+  formSection: {
+    eyebrow: string;
+    h2: string;
+    intro: string;
+    deploymentFieldLabel: string;
+    deploymentOptions: string[];
+    submitLabel: string;
+    thankYouTitle: string;
+    thankYouMessage: string;
+  };
+  faq: {
+    eyebrow: string;
+    h2: string;
+    items: ProductFaqItem[];
+  };
+  finalCta: {
+    h2: string;
+    subtitle: string;
+    ctaLabel: string;
+  };
+  footnote?: string;
+  featureList: string[];
+}
+
+export type AnyProductConfig = ProductConfig | OrgProductConfig;

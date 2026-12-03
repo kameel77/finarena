@@ -49,7 +49,7 @@ export function generateLocalBusinessSchema(): LocalBusiness {
       addressCountry: 'PL',
     },
     telephone: '+48-123-456-789',
-    email: 'kontakt@finarena.pl',
+    email: 'hello@finarena.pl',
     priceRange: '$$$',
     openingHours: 'Mo-Fr 09:00-17:00',
   };

@@ -19,7 +19,7 @@ export interface ProductAnalyticsPayload {
   meta?: Record<string, string | number | boolean | undefined>;
 }
 
-const COOKIE_NAME = 'groupos_h1_v';
+const COOKIE_NAME = 'izzyday_h1_v';
 
 export function readCookie(name: string): string | null {
   if (typeof document === 'undefined') return null;
@@ -135,5 +135,5 @@ export function trackProductEvent(
     });
   }
 
-  window.dispatchEvent(new CustomEvent('groupos:analytics', { detail: payload }));
+  window.dispatchEvent(new CustomEvent('finarena:product_analytics', { detail: payload }));
 }

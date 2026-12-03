@@ -3,6 +3,7 @@ import { LogoTicker } from '@/components/sections/LogoTicker';
 import { CredibilityStrip } from '@/components/sections/CredibilityStrip';
 import { Paths } from '@/components/sections/Paths';
 import { Sectors } from '@/components/sections/Sectors';
+import { OwnProducts } from '@/components/sections/OwnProducts';
 import { Delivery } from '@/components/sections/Delivery';
 import { People } from '@/components/sections/People';
 import { Manifest } from '@/components/sections/Manifest';
@@ -17,6 +18,7 @@ export default function HomePage() {
       <Paths />
       <CredibilityStrip />
       <Sectors />
+      <OwnProducts />
       <Delivery />
       <People />
       <Manifest />

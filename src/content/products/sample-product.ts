@@ -1,20 +1,20 @@
-import { grouposProduct } from './groupos';
+import { izzydayProduct } from './izzyday';
 import type { ProductConfig } from './types';
 
 /**
- * Przykładowy drugi produkt (`noindex: true`) potwierdzający, że szablon
+ * Przykładowy produkt testowy (`noindex: true`) potwierdzający, że szablon
  * `/produkty/[slug]` obsługuje kolejne produkty wyłącznie przez dodanie pliku
  * konfiguracji z własną paletą CSS variables (`--brand-*`).
  */
 export const sampleSubcontractorProduct: ProductConfig = {
-  ...grouposProduct,
+  ...izzydayProduct,
   slug: 'field-ops-preview',
   name: 'FieldOps (Preview)',
   shortDescription:
-    'Przykładowa konfiguracja drugiego produktu (noindex) — od umowy wykonawczej i zdjęć z budowy do protokołu odbioru.',
+    'Przykładowa konfiguracja produktu testowego (noindex) — od umowy wykonawczej i zdjęć z budowy do protokołu odbioru.',
   noindex: true,
   theme: {
-    ...grouposProduct.theme,
+    ...izzydayProduct.theme,
     bgDark: '#0C1412',
     bgDarkElevated: '#12201C',
     bgDarkCard: '#172A24',
