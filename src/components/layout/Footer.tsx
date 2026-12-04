@@ -1,8 +1,19 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 
 const cols = [
+  {
+    title: 'Produkty własne',
+    links: [
+      { href: '/produkty', label: 'Wszystkie produkty' },
+      { href: '/produkty/izzyday', label: 'izzyDAY' },
+      { href: '/produkty/speakeys', label: 'Speakeys' },
+      { href: '/produkty/talentpilot', label: 'TalentPilot' },
+    ],
+  },
   {
     title: 'Sektory',
     links: [
@@ -35,7 +46,7 @@ export function Footer() {
   return (
     <footer className="bg-paper-2 border-t border-hair pt-16 pb-9">
       <div className="wrap">
-        <div className="grid md:grid-cols-2 lg:grid-cols-[1.618fr_1fr_1fr_1fr] gap-11 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-10 mb-12">
           <div>
             <Link href="/" aria-label="Finarena, strona główna" className="inline-block">
               <Image src="/images/finarena-logo.svg" alt="Finarena" width={190} height={33} className="h-[22px] w-auto" />
@@ -49,7 +60,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-ink-faint" />
-                <a href="mailto:kontakt@finarena.pl" className="hover:text-accent">kontakt@finarena.pl</a>
+                <a href="mailto:hello@finarena.pl" className="hover:text-accent">hello@finarena.pl</a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-ink-faint" />
@@ -81,6 +92,7 @@ export function Footer() {
               <Linkedin className="w-4 h-4" />
             </a>
             <Link href="/ludzie" className="hover:text-accent">Ludzie</Link>
+            <Link href="/polityka-prywatnosci" className="hover:text-accent">Polityka prywatności</Link>
             <span className="kicker">Designed in Φ</span>
           </div>
         </div>

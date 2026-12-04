@@ -18,7 +18,7 @@ const schema = {
   '@id': 'https://finarena.pl',
   url: 'https://finarena.pl/kontakt',
   telephone: '+48502358645',
-  email: 'kontakt@finarena.pl',
+  email: 'hello@finarena.pl',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'ul. Alternatywy 7 lok. 135',
